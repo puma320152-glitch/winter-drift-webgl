@@ -48,6 +48,77 @@ $('search').oninput=()=>{$('region').value=$('search').value?'9':'0';filter()};
 $('search').onkeydown=e=>{if(e.key==='Enter'&&shown.length)clickEntry(shown[0])};
 $('sort').onchange=$('region').onchange=filter;
 $('roads').onscroll=()=>{const box=$('roads');if(box.scrollTop+box.clientHeight>box.scrollHeight-165 && loaded<shown.length)append()};
+// One short binary directory built by the exact same turn detector as the game.
+// Keep a view into the shared buffer instead of 323k JS objects on a phone.
+let bends=null,nearIndex=-1;
+const cornerPaths=['','M9 36V22L29 4M14 4H29V19','M6 36V16Q6 11 12 11H33M25 3L33 11L25 19',
+ 'M6 36V13Q6 1 16 6L31 21M20 21H31V10','M7 36V16C7 0 30 0 30 16V31M23 24L30 31L37 24'];
+const shapeName=['','Дуга','Поворот','Крутой','Шпилька'];
+function directory(raw){
+ const d=new DataView(raw),ids=new Map();
+ if(d.getUint32(0,true)!==0x314d444e||d.getUint32(4,true)!==courses.length)throw Error('Map version');
+ const decoder=new TextDecoder();let j=8;
+ for(let i=0;i<courses.length;i++){
+  const n=d.getUint8(j++),id=decoder.decode(new Uint8Array(raw,j,n));j+=n;
+  const count=d.getUint16(j,true);j+=2;
+  if(ids.has(id)||j+count*4>d.byteLength)throw Error('Map length');
+  ids.set(id,{count,at:j});j+=count*4;
+ }
+ if(j!==raw.byteLength||courses.some(c=>!ids.has(c.id)))throw Error('Wrong courses');
+ for(const c of courses){const row=ids.get(c.id);c.turns=row.count;c.at=row.at}
+ return d;
+}
+function roadPoint(ratio){
+ const road=data.road;
+ let lo=0,hi=road.length-1;
+ while(lo<hi){let j=(lo+hi)>>1;if(road[j].dist<ratio)lo=j+1;else hi=j}
+ if(lo&&Math.abs(road[lo-1].dist-ratio)<Math.abs(road[lo].dist-ratio))lo--;
+ return road[lo];
+}
+function station(i){
+ const j=rev()?active.turns-1-i:i;
+ const start=bends.getUint16(active.at+4*j,true)/65535;
+ return rev()?1-start:start;
+}
+function nearTurn(t){
+ let lo=0,hi=active.turns-1;
+ while(lo<hi){let i=(lo+hi)>>1;if(station(i)<t)lo=i+1;else hi=i}
+ return lo&&t-station(lo-1)<station(lo)-t?lo-1:lo;
+}
+function showCorner(ctx,t){
+ const pane=$('cornerline');
+ if(!bends||!active.turns){pane.hidden=true;nearIndex=-1;return}
+ const back=rev(),i=nearIndex=nearTurn(t),idx=back?active.turns-1-i:i;
+ const at=active.at+4*idx,s=station(i),bits=bends.getUint8(at+2),angle=bends.getUint8(at+3),kind=bits&7;
+ const right=!!(bits&8)!==back;
+ const label=shapeName[kind]+(right?' вправо':' влево');
+ const q=states();q.set('turn',String(i+1));
+ const action=$('driveCorner');
+ action.href='./?'+q;
+ action.setAttribute('aria-label','Тренировать вираж '+(i+1)+' · '+label);
+ $('previousCorner').disabled=i===0;$('nextCorner').disabled=i+1===active.turns;
+ $('cornerName').textContent=label;
+ $('cornerRange').textContent='№ '+(i+1)+'  ·  '+angle+'°  ·  '+km(s*active.m);
+ $('cornerArrow').setAttribute('d',cornerPaths[kind]);
+ $('cornerArrow').setAttribute('transform',right?'':'translate(38 0) scale(-1 1)');
+ pane.hidden=false;
+ const p=roadPoint(back?1-s:s),[cx,cy]=project(p);
+ circle(ctx,cx,cy,7.5,'#0d2230','#61e9ff',1.8);circle(ctx,cx,cy,2.8,'#61e9ff','#61e9ff',.1);
+}
+function shiftCorner(step){
+ const i=nearIndex+step;
+ if(!data||!bends||nearIndex<0||i<0||i>=active.turns)return;
+ point=station(i)*1000;$('pointer').value=Math.round(point);mark();remember();
+}
+$('previousCorner').onclick=()=>shiftCorner(-1);
+$('nextCorner').onclick=()=>shiftCorner(1);
+function remember(){
+ if(!active)return;
+ const q=states();
+ if(point!==350)q.set('at',String(Math.round(point*100)));
+ const target='?'+q;
+ if(location.search!==target)history.replaceState(null,'',target);
+}
 function update(){
  const a=active,back=rev(),q=states(),p=back?a.to:a.from,f=back?a.from:a.to;
  $('range').textContent=fmt(p)+' → '+fmt(f)+' м';
@@ -55,11 +126,12 @@ function update(){
  $('start').href=href(back?a.b:a.a); $('finish').href=href(back?a.a:a.b);
  $('mycar').href='./?'+q+'&garage=1';$('lesson').href='./?'+q+'&lesson=1';
  $('go').href='./?'+q;$('preview').href='./?'+q+'&preview=1';
- history.replaceState(null,'','?'+q);
+ remember();
+ if(data&&canvas&&profile)mark();
 }
 function notice(s){clearTimeout(announce);$('note').textContent=s;announce=setTimeout(()=>$('note').textContent=normal,3400)}
 $('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);notice('Ссылка на трассу скопирована')}catch(e){window.prompt('Ссылка на трассу',location.href)}};
-$('direction').onchange=()=>{update();redraw()};$('cam').onchange=$('weather').onchange=()=>update();
+$('direction').onchange=()=>{point=1000-point;$('pointer').value=Math.round(point);update();redraw()};$('cam').onchange=$('weather').onchange=()=>update();
 function decode(c,raw){
  const dv=new DataView(raw);
  if(dv.getUint32(0,true)!==0x3250444e||c.i<4||c.n<12||c.i+c.n*8>raw.byteLength)throw Error('Bad road data');
@@ -81,13 +153,18 @@ function decode(c,raw){
   for(let j=0;j<z.length;j++,i+=2){const v=dv.getInt16(i,true);z[j]=v===-32768?-1e4:v*.2+floor}
   dem={w,h,s,ax,ay,z}
  }
+ let run=0;road[0].dist=0;
+ for(let n=1;n<road.length;n++){run+=Math.hypot(road[n].x-road[n-1].x,road[n].y-road[n-1].y);road[n].dist=run}
+ for(const k of road)k.dist/=Math.max(.00001,run);
  return {road,smallX,bigX,smallY,bigY,sea,top,dem}
 }
 function showError(msg,retry){
  $('err').textContent=msg+' ';const b=el('button');b.textContent='Повторить';b.onclick=retry;$('err').appendChild(b)
 }
 async function select(c,fromSearch=false){
- const id=++seq; active=c;data=null;$('err').textContent='Читаю профиль трассы…';
+ const id=++seq; active=c;data=null;nearIndex=-1;$('cornerline').hidden=true;
+ point=fromSearch&&/^\d{1,6}$/.test(init.get('at')||'')?Math.min(1000,+init.get('at')/100):350;
+ $('err').textContent='Читаю профиль трассы…';
  for(const b of $('roads').querySelectorAll('button')){if(b.dataset.code===c.id)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')}
  $('title').textContent=c.label;document.title=c.label+' · Night Drift';
  $('loc').textContent=regions[c.r]+'   /   '+(c.id==='xtsuno'?'Мост':(groups[c.g]||'Дорога'));
@@ -112,7 +189,7 @@ async function select(c,fromSearch=false){
    cache=raw;page=c.pack
   }
   data=decode(c,cache);$('err').textContent='';
-  $('pointer').disabled=false;$('pointer').value=350;point=350;redraw();
+  $('pointer').disabled=false;$('pointer').value=Math.round(point);redraw();
  }catch(e){if(id===seq){page=-1;showError('Не удалось прочитать дорогу.',()=>select(c))}}
 }
 function plate(id){
@@ -183,7 +260,7 @@ function graph(){
  const start=rev()?road.slice().reverse():road,span=top-sea||1;
  const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'rgba(71,184,217,.36)');grad.addColorStop(1,'rgba(64,174,203,.045)');
  ctx.beginPath();ctx.moveTo(0,h);
- for(let i=0;i<start.length;i++)ctx.lineTo(w*i/(start.length-1),h-4-(h-10)*(start[i].h-sea)/span);
+ for(let i=0;i<start.length;i++)ctx.lineTo(w*(rev()?1-start[i].dist:start[i].dist),h-4-(h-10)*(start[i].h-sea)/span);
  ctx.lineTo(w,h);ctx.strokeStyle='#77c6de';ctx.lineWidth=1.45;ctx.lineJoin='round';ctx.fillStyle=grad;ctx.fill();ctx.stroke()
 }
 function blit(pic){
@@ -192,9 +269,10 @@ function blit(pic){
 }
 function mark(){
  if(!data||!profile||!canvas)return;
- const t=point/1000,{road,top,sea}=data,i=Math.round((rev()?1-t:t)*(road.length-1)),p=road[i];
+ const t=point/1000,{road,top,sea}=data,p=roadPoint(rev()?1-t:t);
  const ctx=blit(canvas),[x,y]=project(p);
  if(t>.018&&t<.982){circle(ctx,x,y,10,'#ff7c5244','#ff9251cc',1);circle(ctx,x,y,4.5,'#ff7639','white',1.8)}
+ showCorner(ctx,t);
  const k=blit(profile),s=profile.w*t,f=profile.h;
  k.strokeStyle='#fc8246';k.lineWidth=1.5;k.beginPath();k.moveTo(s,0);k.lineTo(s,f);k.stroke();
  circle(k,s,f-4-(f-10)*(p.h-sea)/(top-sea||1),3.5,'#ff7639','white');
@@ -202,13 +280,14 @@ function mark(){
  $('measure').textContent=out;$('pointer').setAttribute('aria-valuetext',out);
 }
 function redraw(){if(!data)return;map();graph();mark()}
+$('pointer').onchange=remember;
 $('pointer').oninput=()=>{point=+$('pointer').value;mark()};
 $('terrain').onclick=e=>{
  if(!data)return;let ptr=0,best=Infinity;const rect=$('terrain').getBoundingClientRect();
  const dx=e.clientX-rect.left,dy=e.clientY-rect.top;
  for(let i=0;i<data.road.length;i++){const [x,y]=project(data.road[i]),dd=(dx-x)**2+(dy-y)**2;if(dd<best){best=dd;ptr=i}}
- point=Math.round(1000*ptr/(data.road.length-1));if(rev())point=1000-point;
- $('pointer').value=point;mark()
+ point=1000*data.road[ptr].dist;if(rev())point=1000-point;
+ $('pointer').value=Math.round(point);mark();remember()
 };
 let ts;addEventListener('resize',()=>{clearTimeout(ts);ts=setTimeout(redraw,99)});
 async function run(){
@@ -220,7 +299,13 @@ async function run(){
   if(!(active.f&2))$('region').value=active.r;filter();
   if(shown.indexOf(active)>=loaded){$('search').value=active.id;$('region').value=9;filter()}
   $('roads').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
-  await select(active,true);
+  const request=fetch('turns.bytes?v=26').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(raw=>{
+   bends=directory(raw);
+   $('bends').textContent=fmt(active.turns);
+   if(+$('sort').value===3)filter();
+   mark();
+  }).catch(()=>{$('cornerline').hidden=true;notice('Карта виражей недоступна. Сами трассы можно открыть.')});
+  await select(active,true);await request;
  }catch(e){$('title').textContent='Атлас трасс';showError('Не удалось загрузить каталог.',run)}
 }
 run()

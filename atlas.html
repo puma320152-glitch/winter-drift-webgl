@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0b1118">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="RussoOne.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="atlas.css?v=21">
+<link rel="stylesheet" href="atlas.css?v=26">
 <title>Атлас трасс · Night Drift</title>
 <header>
  <a class="brand" href="./"><img alt="" src="mark.svg" width="34" height="34">NIGHT <i>DRIFT</i></a>
@@ -47,7 +47,13 @@
    <div class="row"><label for="pointer">Профиль высот</label><output id="measure" for="pointer"></output></div>
    <div class="alt"><canvas id="profile" aria-hidden="true"></canvas><input id="pointer" type="range" min="0" max="1000" value="350" aria-label="Расстояние от старта"></div>
   </div>
-  <div class="options">
+  <section id="cornerline" hidden aria-label="Тренировка на выбранном участке">
+<button type="button" id="previousCorner" title="Предыдущий вираж" aria-label="Предыдущий вираж"><svg viewBox="0 0 16 24" width="13" height="18" fill="none"><path d="M13 2 3 12l10 10" stroke="currentColor" stroke-width="3"/></svg></button>
+<div id="cornerInfo"><svg width="29" height="31" viewBox="0 0 38 40" aria-hidden="true"><path id="cornerArrow" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><div><strong id="cornerName"></strong><span id="cornerRange"></span></div></div>
+<button type="button" id="nextCorner" title="Следующий вираж" aria-label="Следующий вираж"><svg viewBox="0 0 16 24" width="13" height="18" fill="none"><path d="m3 2 10 10L3 22" stroke="currentColor" stroke-width="3"/></svg></button>
+<a id="driveCorner">Тренировать <span>↗</span></a>
+</section>
+<div class="options">
     <label>Направление<select id="direction"><option value="0">Прямое</option><option value="1">Обратное</option></select></label>
     <label>Покрытие<select id="weather"><option value="rain">Дождь</option><option value="damp">После дождя</option><option value="dry">Сухо</option></select></label>
     <label>Камера<select id="cam"><option value="0">Из салона</option><option value="4">Дрон</option><option value="1">За машиной</option><option value="2">Сверху</option><option value="3">Капот</option></select></label>
@@ -57,8 +63,8 @@
    <a id="preview"><svg viewBox="0 0 16 16" width="14" height="16"><path fill="currentColor" d="M2 1v14l13-7z"/></svg>Обзор трассы</a>
    <button id="share" title="Скопировать ссылку на трассу" aria-label="Скопировать ссылку на трассу"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 16 8-8M10 6l3-3a5.65 5.65 0 0 1 8 8l-3 3M14 18l-3 3a5.65 5.65 0 0 1-8-8l3-3"/></svg></button>
   </div>
-  <footer><span id="note" role="status">В обзоре машина едет сама. Управление можно взять на ходу.</span><a href="sources.html">Данные и лицензии</a></footer>
+  <footer><span id="note" role="status">Коснись дороги или профиля высот, чтобы выбрать вираж.</span><a href="sources.html">Данные и лицензии</a></footer>
  </article>
 </main>
-<script defer src="atlas.js?v=21"></script>
+<script defer src="atlas.js?v=26"></script>
 </html>
