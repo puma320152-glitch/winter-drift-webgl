@@ -65,7 +65,11 @@
     pad.safe=[parseFloat(c.paddingLeft)/r.width,parseFloat(c.paddingRight)/r.width,parseFloat(c.paddingTop)/r.height,parseFloat(c.paddingBottom)/r.height];
   }
   safeArea();
+  const activeTouches=new Set();
   function reset(){
+    // Touch identifiers that crossed a rotation, tab switch or interrupted gesture
+    // are stale. Do not restore them from a later event's complete touch list.
+    activeTouches.clear();
     pad.held=[];pad.taps=[];pad.blurred=true;pad.x=pad.y=-1;
   }
   function move(x,y){
@@ -89,12 +93,17 @@
     if(e.type==='touchstart'||e.type==='touchend')resumeAudio();
     if(e.cancelable)e.preventDefault();
     pad.touch=true;
-    pad.held=Array.from(e.touches,t=>move(t.clientX,t.clientY));
+    if(e.type==='touchcancel'){reset();return}
     if(e.type==='touchstart'){
       resume();
-      for(const p of e.changedTouches)tap(move(p.clientX,p.clientY));
+      for(const p of e.changedTouches){
+        activeTouches.add(p.identifier);
+        tap(move(p.clientX,p.clientY));
+      }
+    }else if(e.type==='touchend'){
+      for(const p of e.changedTouches)activeTouches.delete(p.identifier);
     }
-    if(e.type==='touchcancel')reset();
+    pad.held=Array.from(e.touches).filter(t=>activeTouches.has(t.identifier)).map(t=>move(t.clientX,t.clientY));
   }
   for(const name of ['touchstart','touchmove','touchend','touchcancel'])window.addEventListener(name,touch,{capture:true,passive:false});
   for(const name of ['pointerdown','pointermove','pointerup','pointercancel']){
@@ -113,6 +122,7 @@
   window.addEventListener('blur',reset);
   window.addEventListener('resize',()=>{safeArea();if(innerHeight>innerWidth)reset()});
   window.addEventListener('orientationchange',reset);
+  window.addEventListener('pagehide',reset);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
   document.addEventListener('keydown',e=>{
@@ -132,9 +142,9 @@
   }
   canvas.addEventListener('webglcontextlost',()=>fail('Браузер остановил графику. Закрой другие вкладки и перезапусти игру.'));
   const cfg={
-    dataUrl:"Build/8126362206af0997969373106f06403b.data.unityweb",
+    dataUrl:"Build/399c10f331a3135010e613ff0a5a8ea5.data.unityweb",
     frameworkUrl:"Build/e44279fb78067beca32ae7121c8c245a.framework.js.unityweb",
-    codeUrl:"Build/294a0069bbdb7f8cc9a784546518d4e0.wasm.unityweb",
+    codeUrl:"Build/ff425142b8f9afedc49c0bfb167f9e22.wasm.unityweb",
     streamingAssetsUrl:"StreamingAssets",
     companyName:"VOREN studio",productName:"Night Drift",productVersion:"2.0.0",
     devicePixelRatio:Math.min(window.devicePixelRatio||1,pad.touch?1.55:1.3,
@@ -147,7 +157,7 @@
     hint.textContent=x<.82?'Загружаем трассу':'Прогреваем двигатель';
     $('vertical').textContent=hint.textContent+'  ·  '+pct+'%';
   }
-  const script=document.createElement('script');script.src="Build/9e01ae3881876a700be327fa63447bc7.loader.js?v=20261226e";
+  const script=document.createElement('script');script.src="Build/baad6a72bfadcec21c3dea26335b94a3.loader.js?v=20261226f";
   script.onerror=()=>{restoreAlert();fail('Загрузка прервалась. Проверь интернет.')};
   const NativeAudio=window.AudioContext||window.webkitAudioContext, webAudio=!!NativeAudio;
   let playingAudio=null,GameAudio;
@@ -185,7 +195,7 @@
   }
   script.onload=()=>createUnityInstance(canvas,cfg,progress).then(instance=>{
     restoreAlert();
-    pad.held=[];pad.taps=[];pad.blurred=false;window.WinterReady=true;
+    activeTouches.clear();pad.held=[];pad.taps=[];pad.blurred=false;window.WinterReady=true;
     $('meter').style.transform='scaleX(1)';$('percent').textContent='100%';
     $('vertical').textContent='Трасса готова. Держи телефон горизонтально.';
     requestAnimationFrame(()=>requestAnimationFrame(()=>{intro.classList.add('gone');safeArea();resume()}));
