@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id), el=t=>document.createElement(t);
 const fmt=n=>n.toLocaleString('ru-RU'),km=m=>(m/1000).toFixed(2).replace('.',',')+' км';
 const regions=['Япония','Хоккайдо','Тохоку','Канто','Тюбу','Кансай','Тюгоку','Сикоку','Кюсю'];
 const groups=['Перевал','К вершине','Горное шоссе'];
-const climates=['rain','snow','dry'];
+const climates=['rain','damp','dry'];
 const normalize=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u3099\u309a]/g,'').replace(/ё/g,'е').replace(/[\s-]+/g,'');
 for(let k=1;k<regions.length;k++)$('region').add(new Option(regions[k],k));
 const init=new URLSearchParams(location.search),strip=matchMedia('(max-width:920px)'),normal=$('note').textContent;
@@ -53,6 +53,7 @@ function update(){
  $('range').textContent=fmt(p)+' → '+fmt(f)+' м';
  const href=c=>'https://www.openstreetmap.org/?mlat='+c[0]+'&mlon='+c[1]+'#map=15/'+c[0]+'/'+c[1];
  $('start').href=href(back?a.b:a.a); $('finish').href=href(back?a.a:a.b);
+ $('mycar').href='./?'+q+'&garage=1';$('lesson').href='./?'+q+'&lesson=1';
  $('go').href='./?'+q;$('preview').href='./?'+q+'&preview=1';
  history.replaceState(null,'','?'+q);
 }

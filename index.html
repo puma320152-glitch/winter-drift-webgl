@@ -65,11 +65,12 @@
     pad.safe=[parseFloat(c.paddingLeft)/r.width,parseFloat(c.paddingRight)/r.width,parseFloat(c.paddingTop)/r.height,parseFloat(c.paddingBottom)/r.height];
   }
   safeArea();
-  const activeTouches=new Set();
+  const activeTouches=new Map();
+  let mouseStart=null;
   function reset(){
     // Touch identifiers that crossed a rotation, tab switch or interrupted gesture
     // are stale. Do not restore them from a later event's complete touch list.
-    activeTouches.clear();
+    activeTouches.clear();mouseStart=null;
     pad.held=[];pad.taps=[];pad.blurred=true;pad.x=pad.y=-1;
   }
   function move(x,y){
@@ -97,13 +98,14 @@
     if(e.type==='touchstart'){
       resume();
       for(const p of e.changedTouches){
-        activeTouches.add(p.identifier);
-        tap(move(p.clientX,p.clientY));
+        const pt=move(p.clientX,p.clientY);
+        activeTouches.set(p.identifier,pt);
+        tap(pt);
       }
     }else if(e.type==='touchend'){
       for(const p of e.changedTouches)activeTouches.delete(p.identifier);
     }
-    pad.held=Array.from(e.touches).filter(t=>activeTouches.has(t.identifier)).map(t=>move(t.clientX,t.clientY));
+    pad.held=Array.from(e.touches).filter(t=>activeTouches.has(t.identifier)).map(t=>move(t.clientX,t.clientY).concat(activeTouches.get(t.identifier)));
   }
   for(const name of ['touchstart','touchmove','touchend','touchcancel'])window.addEventListener(name,touch,{capture:true,passive:false});
   for(const name of ['pointerdown','pointermove','pointerup','pointercancel']){
@@ -113,10 +115,10 @@
       pad.x=p[0];pad.y=p[1];
       if(name==='pointerdown'&&e.button===0){
         if(e.pointerType==='mouse')pad.touch=false;
-        resume();canvas.setPointerCapture(e.pointerId);pad.held=[p];tap(p);
+        resume();canvas.setPointerCapture(e.pointerId);mouseStart=p;pad.held=[p.concat(p)];tap(p);
       }
-      if(name==='pointermove'&&e.buttons===1)pad.held=[p];
-      if(name==='pointerup'||name==='pointercancel')pad.held=[];
+      if(name==='pointermove'&&e.buttons===1&&mouseStart)pad.held=[p.concat(mouseStart)];
+      if(name==='pointerup'||name==='pointercancel'){mouseStart=null;pad.held=[];}
     },true);
   }
   window.addEventListener('blur',reset);
@@ -142,11 +144,11 @@
   }
   canvas.addEventListener('webglcontextlost',()=>fail('Браузер остановил графику. Закрой другие вкладки и перезапусти игру.'));
   const cfg={
-    dataUrl:"Build/3d38ef5c14ccf6bbab89448bb2125ca2.data.unityweb",
-    frameworkUrl:"Build/e44279fb78067beca32ae7121c8c245a.framework.js.unityweb",
-    codeUrl:"Build/1a876023f20620a6bf9dc41b99a10e8e.wasm.unityweb",
+    dataUrl:"Build/a75c62bcefd1e58d73344545719787fa.data.unityweb",
+    frameworkUrl:"Build/7bdf082d7ffdc14ae6c0712bec81566e.framework.js.unityweb",
+    codeUrl:"Build/95fe2b4d50769ccac5aab614369376d0.wasm.unityweb",
     streamingAssetsUrl:"StreamingAssets",
-    companyName:"VOREN studio",productName:"Night Drift",productVersion:"2.0.0",
+    companyName:"VOREN studio",productName:"Night Drift",productVersion:"2.1.0",
     devicePixelRatio:Math.min(window.devicePixelRatio||1,pad.touch?1.55:1.3,
       Math.sqrt((pad.touch?1120000:2260000)/Math.max(1,innerWidth*innerHeight))),
     showBanner:(msg,type)=>{if(type==='error')fail('Не удалось запустить игру. Обнови страницу.',msg);else console.warn(msg)}
@@ -157,7 +159,7 @@
     hint.textContent=x<.82?'Загружаем трассу':'Прогреваем двигатель';
     $('vertical').textContent=hint.textContent+'  ·  '+pct+'%';
   }
-  const script=document.createElement('script');script.src="Build/5e860459b5e4999be950cb168eb379ff.loader.js?v=20261226f";
+  const script=document.createElement('script');script.src="Build/c0e7121b99985108552791df1ab3bdef.loader.js?v=20261226f";
   script.onerror=()=>{restoreAlert();fail('Загрузка прервалась. Проверь интернет.')};
   const NativeAudio=window.AudioContext||window.webkitAudioContext, webAudio=!!NativeAudio;
   let playingAudio=null,GameAudio;

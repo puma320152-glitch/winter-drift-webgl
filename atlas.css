@@ -139,3 +139,12 @@ footer a{text-align:right;text-decoration:underline;text-underline-offset:3px}
  .options{grid-template-columns:1fr 1fr}
  .options label:last-child{grid-column:1/-1}
 }
+.shortcuts{display:flex;gap:18px;align-items:center;white-space:nowrap}
+.shortcuts a{font-size:14px;font-weight:600;line-height:1;display:flex;align-items:center;min-height:44px}
+.shortcuts a svg{margin-right:8px;color:var(--brand)}
+.shortcuts span{white-space:pre}
+.shortcuts a:hover,.shortcuts a:focus-visible{color:var(--water)}
+@media(max-width:700px){.stamp{display:none}}
+@media(max-width:490px){header{gap:8px}.shortcuts{gap:14px}.shortcuts span{display:none}.shortcuts a{font-size:13px}.shortcuts a svg{margin-right:5px}}
+@media(max-width:384px){.shortcuts svg{display:none}.shortcuts{gap:12px}}
+@media(max-width:342px){.brand img{display:none}}
