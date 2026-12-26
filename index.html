@@ -1,220 +1,197 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#060A14">
-    <title>BMW F30 Winter Night Drift | VOREN studio</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
-    <style>
-      html, body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        background: #060A14;
-        overscroll-behavior: none;
-        touch-action: none;
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#070e16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="mark.svg">
+  <link rel="apple-touch-icon" href="touch.png">
+  <title>Night Drift · VOREN</title>
+  <meta name="description" content="BMW F30 и ночные дороги Японии. Спуски и подъёмы, три режима, пять камер. Выбери погоду и пройди трассу с руля или с дрона.">
+  <link rel="help" href="sources.html">
+  <link rel="alternate" href="atlas.html" title="Карта трасс">
+  <style>
+    *{box-sizing:border-box}
+    html,body,main{position:fixed;inset:0;width:100%;height:100%;height:100dvh;overflow:hidden;margin:0;background:#060c12;color:#f2f6fa;font:600 15px/1.4 system-ui,-apple-system,Arial,sans-serif;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+    canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
+    #safe{position:absolute;inset:0;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+    #intro{position:fixed;inset:0;display:flex;align-items:center;background:linear-gradient(90deg,#030a12e8 0%,#030a12aa 34%,transparent 68%),url(japan.jpg) center 55%/cover;transition:opacity .42s}
+    #intro.gone{pointer-events:none;opacity:0}
+    section{margin-left:calc(max(6vw,env(safe-area-inset-left)) + 12px);max-width:min(37vw,460px)}
+    .brand{letter-spacing:.4em;font-size:clamp(10px,1.5vw,20px);display:flex;align-items:center;gap:.8em}
+    .logo{width:2em;height:1.2em;transform:skew(-24deg);background:linear-gradient(90deg,white 24%,transparent 24% 38%,white 38% 62%,transparent 62% 76%,#ff943b 76%)}
+    h1{margin:.47em 0 .52em;letter-spacing:-.058em;line-height:.88;font:900 italic clamp(38px,min(8vw,15vh),108px)/.86 Arial,sans-serif}
+    h1 span{display:block;color:#79e2ec}
+    .meter{width:100%;height:4px;background:#c4e9f33b;overflow:hidden}
+    #meter{width:100%;height:100%;transform:scaleX(.02);transform-origin:left;background:#ff943b;transition:transform .28s}
+    p{color:#cbd9e5;margin:.96em 0 0;font-size:clamp(12px,1.4vw,17px)}
+    #progress{display:flex;justify-content:space-between}
+    .byline{position:absolute;inset:auto max(5vw,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) auto;font:500 11px/1.6 system-ui;text-shadow:0 1px 5px #000;color:#c9d8e7}
+    a{color:inherit;text-underline-offset:3px}
+    #retry{padding:.82em 1.5em;border:none;border-radius:6px;background:#ff943b;font:inherit;color:#11181e;margin-top:14px}
+    #rotate{display:none;position:fixed;inset:0;text-align:center;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(#060e1a9d,#060e1aec),url(japan.jpg) 75% 50%/cover}
+    #rotate svg{color:#79e2ec;width:min(36vw,150px);margin-bottom:32px}
+    #rotate b{font-size:24px}
+    #rotate span{margin-top:12px;color:#c0d3e4;max-width:78vw}
+    @media (orientation:portrait) and (pointer:coarse){body:not(.err) #rotate{display:flex}section{max-width:82vw}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+<main id="unity-container"><canvas id="unity-canvas" tabindex="0" aria-label="Night Drift. Гоночная трасса. Для старта нажмите Enter."></canvas></main>
+<div id="safe"></div>
+<div id="intro">
+  <section>
+    <div class="brand"><i class="logo"></i>VOREN</div>
+    <h1>NIGHT<span>DRIFT</span></h1>
+    <div class="meter"><div id="meter"></div></div>
+    <p id="progress"><span id="hint">Готовим трассу</span><b id="percent">0%</b></p>
+    <button id="retry" hidden>Попробовать ещё раз</button>
+  </section>
+  <aside class="byline"><a href="atlas.html">Карта трасс</a>　·　<a href="sources.html">© OpenStreetMap contributors и Copernicus DEM</a></aside>
+</div>
+<div id="rotate"><svg viewBox="0 0 132 112" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><rect x="20" y="46" width="102" height="57" rx="8"/><path d="M106 68v13M86 30C74 6 34 1 15 29m0-16v17h18"/></svg><b>Поверни телефон</b><span id="vertical">Держи его горизонтально, как руль</span><span><a href="atlas.html">Смотреть карту трасс</a></span></div>
+<script>
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id),canvas=$('unity-canvas');
+  const pad=window.WinterPad={safe:[0,0,0,0],held:[],taps:[],touch:matchMedia('(pointer:coarse)').matches||(!matchMedia('(pointer:fine)').matches&&navigator.maxTouchPoints>0),x:-1,y:-1,blurred:false};
+  const bounds=() => canvas.getBoundingClientRect();
+  function safeArea(){
+    const c=getComputedStyle($('safe')),r=bounds();
+    pad.safe=[parseFloat(c.paddingLeft)/r.width,parseFloat(c.paddingRight)/r.width,parseFloat(c.paddingTop)/r.height,parseFloat(c.paddingBottom)/r.height];
+  }
+  safeArea();
+  function reset(){
+    pad.held=[];pad.taps=[];pad.blurred=true;pad.x=pad.y=-1;
+  }
+  function move(x,y){
+    const rect=bounds();
+    return [(x-rect.x)/rect.width,(y-rect.y)/rect.height];
+  }
+  function tap(pt){
+    if(pad.taps.length<3)pad.taps.push(pt);
+    pad.x=pt[0];pad.y=pt[1];
+  }
+  function resume(){
+    if(!window.WinterReady)return;
+    if(document.activeElement!==canvas)canvas.focus({preventScroll:true});
+  }
+  // Pass coordinates through one synchronous, polled buffer. No DOM callbacks into Wasm.
+  function touch(e){
+    if(e.target!==canvas)return;
+    // Unity's raw touch callback crosses a non-suspendable WebAssembly boundary.
+    // Consume the gesture here. PolarInput reads this frame synchronously.
+    e.stopImmediatePropagation();
+    if(e.type==='touchstart'||e.type==='touchend')resumeAudio();
+    if(e.cancelable)e.preventDefault();
+    pad.touch=true;
+    pad.held=Array.from(e.touches,t=>move(t.clientX,t.clientY));
+    if(e.type==='touchstart'){
+      resume();
+      for(const p of e.changedTouches)tap(move(p.clientX,p.clientY));
+    }
+    if(e.type==='touchcancel')reset();
+  }
+  for(const name of ['touchstart','touchmove','touchend','touchcancel'])window.addEventListener(name,touch,{capture:true,passive:false});
+  for(const name of ['pointerdown','pointermove','pointerup','pointercancel']){
+    window.addEventListener(name,e=>{
+      if(e.target!==canvas || e.pointerType==='touch')return;
+      const p=move(e.clientX,e.clientY);
+      pad.x=p[0];pad.y=p[1];
+      if(name==='pointerdown'&&e.button===0){
+        if(e.pointerType==='mouse')pad.touch=false;
+        resume();canvas.setPointerCapture(e.pointerId);pad.held=[p];tap(p);
       }
-      #unity-container,
-      #unity-container.unity-desktop,
-      #unity-container.unity-mobile {
-        position: fixed;
-        left: 0;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        width: 100vw;
-        height: 100vh;
-        height: 100dvh;
-        transform: none;
-        background: #060A14;
-      }
-      #unity-fullscreen-container,
-      .unity-mobile #unity-fullscreen-container {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100% !important;
-        height: 100% !important;
-        background: #060A14;
-      }
-      #unity-canvas,
-      #unity-canvas.unity-mobile {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        background: #060A14;
-        outline: none;
-      }
-      #unity-footer {
-        display: none;
-      }
-      #unity-fullscreen-button {
-        position: fixed;
-        right: max(12px, env(safe-area-inset-right));
-        bottom: max(12px, env(safe-area-inset-bottom));
-        z-index: 20;
-        float: none;
-        width: 44px;
-        height: 44px;
-        border-radius: 10px;
-        background-color: rgba(6, 10, 20, 0.55);
-        background-image: url('TemplateData/fullscreen-button.png');
-        background-repeat: no-repeat;
-        background-position: center;
-        cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
-      }
-      #rotate-hint {
-        display: none;
-        position: fixed;
-        left: 50%;
-        top: max(10px, env(safe-area-inset-top));
-        transform: translateX(-50%);
-        z-index: 40;
-        padding: 8px 16px;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 138, 31, 0.85);
-        background: rgba(12, 18, 30, 0.82);
-        color: #F5F7FA;
-        font: 600 14px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        pointer-events: auto;
-        -webkit-tap-highlight-color: transparent;
-      }
-      @media (orientation: portrait) and (max-width: 900px) {
-        #rotate-hint { display: block; }
-        #rotate-hint.hidden { display: none; }
-      }
-      html, body, canvas {
-        user-select: none;
-        -webkit-user-select: none;
-        -webkit-touch-callout: none;
-        touch-action: none;
-      }
-      #unity-warning {
-        z-index: 30;
-      }
-    </style>
-  </head>
-  <body>
-    <div id="rotate-hint">Поверните телефон горизонтально</div>
-    <div id="unity-container" class="unity-desktop">
-      <div id="unity-fullscreen-container">
-        <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
-        <div id="unity-loading-container">
-          <div id="unity-loading-bar">
-            <div id="unity-logo"></div>
-            <div id="unity-progress-bar-empty">
-              <div id="unity-progress-bar-full"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-build-title">BMW F30 Winter Night Drift</div>
-      </div>
-    </div>
-    <div id="unity-fullscreen-button" title="На весь экран" aria-label="На весь экран"></div>
-    <script>
-      let canvas = document.querySelector("#unity-canvas");
-      let fullscreenContainer = document.querySelector("#unity-fullscreen-container");
+      if(name==='pointermove'&&e.buttons===1)pad.held=[p];
+      if(name==='pointerup'||name==='pointercancel')pad.held=[];
+    },true);
+  }
+  window.addEventListener('blur',reset);
+  window.addEventListener('resize',()=>{safeArea();if(innerHeight>innerWidth)reset()});
+  window.addEventListener('orientationchange',reset);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
+  canvas.addEventListener('contextmenu',e=>e.preventDefault());
+  document.addEventListener('keydown',e=>{
+    if(matchMedia('(pointer:fine)').matches && ['KeyA','KeyD','KeyW','KeyS','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))pad.touch=false;
+    if(e.key==='Tab'||e.key===' '||e.key.startsWith('Arrow'))e.preventDefault()
+  },true);
 
-      function unityShowBanner(msg, type) {
-        var warningBanner = document.querySelector("#unity-warning");
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
-      }
-
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/WebGL.loader.js";
-      var config = {
-        arguments: [],
-        dataUrl: buildUrl + "/WebGL.data",
-        frameworkUrl: buildUrl + "/WebGL.framework.js",
-        codeUrl: buildUrl + "/WebGL.wasm",
-        streamingAssetsUrl: "StreamingAssets",
-        fullscreenElementID: "unity-fullscreen-container",
-        companyName: "VOREN studio",
-        productName: "BMW F30 Winter Night Drift",
-        productVersion: "1.0.0",
-        showBanner: unityShowBanner,
-        devicePixelRatio: 1,
+  const intro=$('intro'),hint=$('hint'),retry=$('retry');
+  retry.onclick=()=>location.reload();
+  function fail(msg,err){
+    document.body.classList.add('err');intro.classList.remove('gone');
+    hint.textContent=msg;$('percent').textContent='';retry.hidden=false;console.error(err||msg);
+  }
+  if(!window.WebAssembly || !window.WebGL2RenderingContext){
+    fail('Для игры нужен WebGL 2. Открой эту страницу в Safari или другом современном браузере.');
+    return;
+  }
+  canvas.addEventListener('webglcontextlost',()=>fail('Браузер остановил графику. Закрой другие вкладки и перезапусти игру.'));
+  const cfg={
+    dataUrl:"Build/8126362206af0997969373106f06403b.data.unityweb",
+    frameworkUrl:"Build/e44279fb78067beca32ae7121c8c245a.framework.js.unityweb",
+    codeUrl:"Build/294a0069bbdb7f8cc9a784546518d4e0.wasm.unityweb",
+    streamingAssetsUrl:"StreamingAssets",
+    companyName:"VOREN studio",productName:"Night Drift",productVersion:"2.0.0",
+    devicePixelRatio:Math.min(window.devicePixelRatio||1,pad.touch?1.55:1.3,
+      Math.sqrt((pad.touch?1120000:2260000)/Math.max(1,innerWidth*innerHeight))),
+    showBanner:(msg,type)=>{if(type==='error')fail('Не удалось запустить игру. Обнови страницу.',msg);else console.warn(msg)}
+  };
+  function progress(x){
+    const pct=Math.round(x*99);
+    $('meter').style.transform='scaleX('+Math.max(.01,x)+')';$('percent').textContent=pct+'%';
+    hint.textContent=x<.82?'Загружаем трассу':'Прогреваем двигатель';
+    $('vertical').textContent=hint.textContent+'  ·  '+pct+'%';
+  }
+  const script=document.createElement('script');script.src="Build/9e01ae3881876a700be327fa63447bc7.loader.js?v=20261226e";
+  script.onerror=()=>{restoreAlert();fail('Загрузка прервалась. Проверь интернет.')};
+  const NativeAudio=window.AudioContext||window.webkitAudioContext, webAudio=!!NativeAudio;
+  let playingAudio=null,GameAudio;
+  // Hold the game mixer's own context until page unload. Safari may require a
+  // touchend in the page's UI thread before its first non-silent buffer.
+  function resumeAudio(){
+    if(playingAudio && (playingAudio.state==='suspended'||playingAudio.state==='interrupted')){
+      try { playingAudio.resume().catch(()=>{}); } catch(e){}
+    }
+  }
+  if(webAudio){
+    try {
+      GameAudio=class extends NativeAudio{
+        constructor(...a){super(...a);playingAudio=this}
       };
-
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
-      }
-
-      function fitCanvas() {
-        var w = window.innerWidth;
-        var h = window.innerHeight;
-        if (window.visualViewport) {
-          w = Math.round(window.visualViewport.width);
-          h = Math.round(window.visualViewport.height);
-        }
-        fullscreenContainer.style.width = w + "px";
-        fullscreenContainer.style.height = h + "px";
-        canvas.style.width = "100%";
-        canvas.style.height = "100%";
-      }
-      fitCanvas();
-      window.addEventListener("resize", fitCanvas);
-      window.addEventListener("orientationchange", fitCanvas);
-      if (window.visualViewport) window.visualViewport.addEventListener("resize", fitCanvas);
-
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        const loadingContainer = document.querySelector("#unity-loading-container");
-        const progressBarFull = document.querySelector("#unity-progress-bar-full");
-
-        createUnityInstance(canvas, config, (progress) => {
-          if (progress < 1) {
-            loadingContainer.style.display = "block";
-            progressBarFull.style.width = 100 * progress + "%";
-          } else {
-            loadingContainer.style.display = "none";
-          }
-        }).then((unityInstance) => {
-                fitCanvas();
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
-              }).catch((message) => {
-                alert(message);
-              });
-            };
-
-      document.body.appendChild(script);
-
-      var rotateHint = document.querySelector("#rotate-hint");
-      function hideRotateHint() { rotateHint.classList.add("hidden"); }
-      rotateHint.addEventListener("click", hideRotateHint);
-      rotateHint.addEventListener("touchstart", hideRotateHint, { passive: true });
-    </script>
-  </body>
+      window.AudioContext=GameAudio;
+    }catch(e){console.warn('Using the browser’s default sound initialization')}
+    window.addEventListener('keydown',resumeAudio,true);
+    window.addEventListener('pointerdown',resumeAudio,true);
+  }
+  // A few WebKit ports have WebGL but no Web Audio at all. Localize Unity's
+  // blocking warning only for that case and restore the dialog handler after startup.
+  const nativeAlert=window.alert;
+  function audioNotice(msg){
+    if(msg!=='Web Audio API is not supported in this browser')return nativeAlert.call(window,msg);
+    const info=document.createElement('div');
+    info.setAttribute('role','status');info.textContent='Этот браузер не поддерживает звук. Игра продолжится без звука.';
+    info.style.cssText='position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:85%;border-radius:6px;padding:10px 16px;font-size:13px;color:white;background:#101d29ec;text-align:center;pointer-events:none';
+    document.body.append(info);setTimeout(()=>info.remove(),6500);
+  }
+  if(!webAudio)window.alert=audioNotice;
+  function restoreAlert(){
+    if(window.alert===audioNotice)window.alert=nativeAlert;
+    if(GameAudio&&window.AudioContext===GameAudio)window.AudioContext=NativeAudio;
+  }
+  script.onload=()=>createUnityInstance(canvas,cfg,progress).then(instance=>{
+    restoreAlert();
+    pad.held=[];pad.taps=[];pad.blurred=false;window.WinterReady=true;
+    $('meter').style.transform='scaleX(1)';$('percent').textContent='100%';
+    $('vertical').textContent='Трасса готова. Держи телефон горизонтально.';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{intro.classList.add('gone');safeArea();resume()}));
+  }).catch(err=>{restoreAlert();fail('Не удалось загрузить Night Drift. Обнови страницу или закрой другие вкладки.',err)});
+  document.body.appendChild(script);
+})();
+</script>
+</body>
 </html>

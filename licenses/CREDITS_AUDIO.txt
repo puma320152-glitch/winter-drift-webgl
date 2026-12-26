@@ -1,0 +1,99 @@
+# Credits — Audio (BMW F30 Winter Night Drift, Unity)
+
+Источник: `/workspace/winter_drift_assets/audio/manifest.json` (обновлён 2026-12-25 18:12, UTC+5).
+Все звуки — реальные записи с Freesound, синтез не использовался. Формат: 44.1 кГц, моно, Ogg Vorbis.
+
+| Файл | Лицензия | Атрибуция обязательна |
+|---|---|---|
+| `SFX/engine_idle.ogg` | CC BY 4.0 | да |
+| `SFX/engine_rev_loop.ogg` | CC BY 4.0 | да |
+| `SFX/snow_slide_loop.ogg` | CC BY 3.0 | да |
+| `SFX/wind_blizzard_loop.ogg` | CC BY 4.0 | да |
+| `SFX/snowbank_hit.ogg` | CC BY 4.0 | да |
+| `SFX/exhaust_pop.ogg` | CC BY 4.0 | да |
+| `SFX/snow_roll_loop.ogg` | CC BY 4.0 | да |
+| `SFX/handbrake_click.ogg` | CC0 1.0 | нет (указание автора по желанию) |
+
+## Атрибуция CC-BY (разместить в титрах / описании игры на площадках)
+
+1. "Toyota Altezza Lexus IS200 1G-FE Cold Start, idling, accelerate, turn off" by qopsinonstudios (https://freesound.org/people/qopsinonstudios/sounds/768643/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: trimmed to a steady idle section, looped with crossfade, high-pass filtered, loudness normalized.
+2. "VEHEngi-HYUNDAI KONA_Engine Static 3000Rpm Interior 01_KVV AUDIO_FREE" by KVV_Audio (https://freesound.org/people/KVV_Audio/sounds/845610/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: trimmed, looped with crossfade, high-pass filtered, loudness normalized.
+3. "Ice Block - Sliding, Crunching, Scraping.wav" by Percy Duke (https://freesound.org/people/Percy%20Duke/sounds/420634/), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Modified: trimmed, looped with crossfade, high-pass filtered, gentle saturation, loudness normalized.
+4. "011 - Winter Wind C" by Trashcan_Studios (https://freesound.org/people/Trashcan_Studios/sounds/783602/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: trimmed, looped with crossfade, low-pass filtered to imitate a closed cabin, loudness normalized.
+5. "SNOWImpt-Samsung Galaxy Smartphone, CU_Snowball, Hit_Nicholas Judy_TDC" by designerschoice (https://freesound.org/people/designerschoice/sounds/810789/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: trimmed, low-pass filtered, faded, peak normalized.
+6. "Audi R8 Idling Reving Backfire.wav" by Jonas_Jocys (https://freesound.org/people/Jonas_Jocys/sounds/457733/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: single backfire extracted, low-pass filtered, faded, peak normalized.
+7. "bumpy windy winter drive med sens.wav" by alex36917 (https://freesound.org/people/alex36917/sounds/676342/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: trimmed to a steady section, looped with crossfade, high-pass and low-pass filtered, loudness normalized.
+
+## CC0 (атрибуция не требуется)
+
+- handbrake_click: "Handbrake Engage, Disengage" by microman502 (https://freesound.org/people/microman502/sounds/818295/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+
+## Добавлено в Unity v10 (итерация 19/25)
+
+| Файл | Лицензия | Атрибуция обязательна |
+|---|---|---|
+| `SFX/snow_spray_loop.wav` | производный от CC BY 3.0 / CC BY 4.0 | да (по исходникам ниже) |
+| `SFX/mode_switch.wav` | CC0 1.0 (оригинальный процедурный синтез VOREN studio) | нет |
+
+- `snow_spray_loop.wav` — бесшовный луп снежной пыли при скольжении (44.1 кГц, mono, 16-bit PCM, 3.6 с). Собран из `snow_slide_loop.ogg` (Percy Duke, CC BY 3.0, пункт 3), `wind_blizzard_loop.ogg` (Trashcan_Studios, CC BY 4.0, пункт 4) и фрагментов текстуры `snowbank_hit.ogg` (designerschoice, CC BY 4.0, пункт 5): полосовая фильтрация, смешивание, кроссфейд на стыке. Исходники изменены.
+- `mode_switch.wav` — короткий сигнал переключения режима движения (0.25 с), синтезирован процедурно, сторонних записей не содержит.
+
+## Добавлено в Unity v11 (итерация 20/25)
+
+| Файл | Лицензия | Атрибуция обязательна |
+|---|---|---|
+| `SFX/ice_warning_chime.wav` | CC0 1.0 (оригинальный процедурный синтез VOREN studio) | нет |
+| `SFX/near_miss_whoosh.wav` | производный от CC BY 3.0 / CC BY 4.0 | да (по исходникам ниже) |
+
+- `ice_warning_chime.wav` — мягкий зимний гонг предупреждения о гололёде (44.1 кГц, mono, 16-bit PCM, 0.80 с), синтезирован процедурно, сторонних записей не содержит.
+- `near_miss_whoosh.wav` — снежный свист бонуса за близкий проход у сугроба (44.1 кГц, mono, 16-bit PCM, 0.39 с). Собран из `wind_blizzard_loop.ogg` (Trashcan_Studios, CC BY 4.0, пункт 4), `snow_slide_loop.ogg` (Percy Duke, CC BY 3.0, пункт 3) и импульса `snowbank_hit.ogg` (designerschoice, CC BY 4.0, пункт 5): полосовая фильтрация с допплеровским свипом, огибающая пролёта. Исходники изменены.
+
+## Добавлено в Unity v12 (итерация 21/25)
+
+| Файл | Лицензия | Атрибуция обязательна |
+|---|---|---|
+| `SFX/handbrake_ratchet.wav` | CC0 1.0 (производный от CC0 `handbrake_click.ogg`) | нет |
+| `SFX/chassis_bump.wav` | CC0 1.0 (оригинальный процедурный синтез VOREN studio) | нет |
+
+- `handbrake_ratchet.wav` — трещотка ручника, 5 зубцов с нарастающим тоном и финальная защёлка (44.1 кГц, mono, 16-bit PCM, 0.21 с). Собран из `handbrake_click.ogg`: «Handbrake Engage, Disengage» by microman502 (https://freesound.org/people/microman502/sounds/818295/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Изменено: фрагмент щелчка повторён со сдвигом высоты и уплотнением, добавлена защёлка, HPF.
+- `chassis_bump.wav` — глухой двойной удар подвески «бум-бум» на стыке моста (44.1 кГц, mono, 16-bit PCM, 0.40 с; передняя ось 0 мс, задняя ~95 мс), синтезирован процедурно, сторонних записей не содержит.
+
+## Добавлено в Unity v13 (итерация 22/25)
+
+| Файл | Лицензия | Атрибуция обязательна |
+|---|---|---|
+| `SFX/sector_split.wav` | CC0 1.0 (оригинальный процедурный синтез VOREN studio) | нет |
+| `SFX/rev_limiter_beep.wav` | CC0 1.0 (оригинальный процедурный синтез VOREN studio) | нет |
+
+- `sector_split.wav` — короткий бип хронометража при проезде сектора (44.1 кГц, mono, 16-bit PCM, 0.165 с, ~1760 Гц), синтезирован процедурно, сторонних записей не содержит.
+- `rev_limiter_beep.wav` — деликатный шифт-бип у отсечки (44.1 кГц, mono, 16-bit PCM, 0.08 с, ~1320 Гц), синтезирован процедурно, сторонних записей не содержит.
+
+## Добавлено в Unity v14 (итерация 23/25)
+
+| Файл | Лицензия | Атрибуция обязательна |
+|---|---|---|
+| `SFX/rank_up_chime.wav` | CC0 1.0 (оригинальный процедурный синтез VOREN studio) | нет |
+| `SFX/polar_gust_loop.wav` | производный от CC BY 4.0 | да (по исходнику ниже) |
+
+- `rank_up_chime.wav` — восходящий двунотный аккорд повышения ранга дрифта (44.1 кГц, mono, 16-bit PCM, 0.39 с), синтезирован процедурно, сторонних записей не содержит.
+- `polar_gust_loop.wav` — бесшовный фоновый полярный ветер (44.1 кГц, mono, 16-bit PCM, 4.5 с). Собран из `wind_blizzard_loop.ogg`: «011 - Winter Wind C» by Trashcan_Studios (https://freesound.org/people/Trashcan_Studios/sounds/783602/), CC BY 4.0 (пункт 4). Изменено: мягкая полосовая фильтрация 90–1800 Гц, медленные порывы, кроссфейд на стыке.
+
+## Добавлено в Unity v15 (итерация 24/25)
+
+| Файл | Лицензия | Атрибуция обязательна |
+|---|---|---|
+| `SFX/gear_shift_snap.wav` | производный от CC0 1.0 и CC BY 4.0 | да (из-за `exhaust_pop.ogg`) |
+| `SFX/studded_tire_crunch.wav` | производный от CC BY 3.0 / CC BY 4.0 | да (по исходникам ниже) |
+
+- `gear_shift_snap.wav` — щелчок подрулевого лепестка + приглушённый хлопок ZF8 (44.1 кГц, mono, 16-bit PCM, 0.25 с). Щелчок из `handbrake_click.ogg`: «Handbrake Engage, Disengage» by microman502 (https://freesound.org/people/microman502/sounds/818295/), CC0 1.0. Хлопок из `exhaust_pop.ogg`: «Audi R8 Idling Reving Backfire.wav» by Jonas_Jocys (https://freesound.org/people/Jonas_Jocys/sounds/457733/), CC BY 4.0 (пункт 6). Изменено: обрезка, HPF/LPF ~1050 Гц, быстрое затухание, сведение со сдвигом ~30 мс.
+- `studded_tire_crunch.wav` — бесшовный луп хруста шипованных шин по обледенелому насту (44.1 кГц, mono, 16-bit PCM, 3.0 с, кроссфейд стыка 0.4 с). Собран из `snow_slide_loop.ogg` (Percy Duke, CC BY 3.0, пункт 3) и `snow_roll_loop.ogg` («bumpy windy winter drive med sens.wav» by alex36917, CC BY 4.0, пункт 7): полосовая фильтрация и подчёркнутая средне-высокая текстура шипов. Исходники изменены.
+
+## v16 Final (итерация 25/25)
+
+| Файл | Лицензия | Атрибуция обязательна |
+|---|---|---|
+| `SFX/hazard_relay_tick.wav` | CC0 1.0 (оригинальный процедурный синтез VOREN studio) | нет |
+| `SFX/new_record_fanfare.wav` | CC0 1.0 (оригинальный процедурный синтез VOREN studio) | нет |
+
+- `hazard_relay_tick.wav` — мягкий щелчок реле поворотников/аварийки BMW F30 (44.1 кГц, mono, 16-bit PCM, 0.12 с), синтезирован процедурно, сторонних записей не содержит.
+- `new_record_fanfare.wav` — сдержанный восходящий аккорд нового рекорда на финише (44.1 кГц, mono, 16-bit PCM, 1.10 с), синтезирован процедурно, сторонних записей не содержит.

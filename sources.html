@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1016">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="atlas.css?v=2">
+<title>Данные трасс и авторы · Night Drift</title>
+<style>
+body{max-width:1100px}
+article{max-width:780px;margin:auto;padding:clamp(35px,7vh,79px) 0}
+section{border-top:1px solid #263543;margin-top:30px;padding:27px 0 0}
+h1{font-size:clamp(29px,4vw,42px);margin:4px 0 23px}
+h2{font-size:22px;margin:0 0 12px}
+p,li{font-size:16px;font-weight:400;color:#becddd;line-height:1.63}
+li{margin:7px 0}
+p a,li a{color:#8adcfa;text-decoration:underline;text-decoration-color:#548092;text-underline-offset:4px}
+details{background:#121f2a;padding:15px;border-radius:6px}
+details p{font-size:14px}
+summary{cursor:pointer}
+.controls{display:flex;gap:16px;flex-wrap:wrap}
+.controls a{border-radius:5px;font:14px var(--font);padding:12px 18px;background:#1a2b38}
+.controls a:first-child{color:#13100e;background:var(--brand)}
+#build{color:var(--muted);font-size:13px}
+@media(max-width:414px){.brand{font-size:14px;gap:3px}.brand img{width:24px;margin-right:2px}}
+</style>
+<header>
+<a class="brand" href="./"><img src="mark.svg" alt="" width="34" height="34">NIGHT <i>DRIFT</i></a>
+<a class="bare" href="atlas.html">Атлас трасс →</a>
+</header>
+<article>
+<div class="eyebrow">VOREN studio  /  2.0</div>
+<h1>Дороги Японии в Night Drift</h1>
+<p>В атласе 5 765 маршрутов в восьми регионах. В подборке VOREN собраны 29 дорог с более подробным рельефом. Чтобы осмотреть трассу, выбери камеру и запусти обзор. Кнопка «За руль» передаст управление на ходу. Чтобы засчитать результат, начни со старта.</p>
+<div class="controls"><a href="atlas.html">Выбрать дорогу</a><a href="./">В игру</a></div>
+<section><h2>От карты до игрового маршрута</h2>
+<p>Оси дорог, названия и ориентиры взяты из <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Срез Японии от 25 декабря 2026 года предоставлен <a href="https://download.geofabrik.de/asia/japan.html">Geofabrik</a>. Производная база дорог распространяется на условиях <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a>.</p>
+<p>Мы сгладили траектории и высоты, подобрали ширину проезжей части для дрифта. Часть маршрутов проходит по общим участкам. Декорации, время года, освещение и покрытие выбраны для игры. Атлас показывает игровые маршруты и не предназначен для навигации.</p>
+<details><summary>Данные для скачивания и формат</summary>
+<p><a href="StreamingAssets/geo.csv" download>Каталог и идентификаторы OSM</a> · <a href="StreamingAssets/sights.csv" download>Ориентиры</a> · <a href="routes.json" download>Список всех пакетов</a> · <a href="licenses/Routes.txt" download>Описание NDP2 и NDX1</a></p>
+<p>Файл routes.json содержит относительные пути от корня игры к каждому из 169 пакетов. Поле pack в каталоге указывает номер пакета, offset задаёт смещение в байтах, nodes содержит число точек. Данные можно получать по частям, без запуска Unity.</p>
+</details>
+</section>
+<section><h2>Высоты и рельеф</h2>
+<p>Высоты получены из <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">Copernicus DEM</a> через <a href="https://registry.opendata.aws/copernicus-dem/">открытый набор данных</a>. Для отдельных дорог добавлены сетки окрестностей, в остальных случаях ландшафт строится по продольному профилю и поперечным уклонам.</p>
+<p lang="en" style="font-size:13px">produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+<p lang="en" style="font-size:13px">produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+</section>
+<section><h2>Графика и звук</h2>
+<p>На основе проекта Winter Drift студии VOREN. В новой версии изменены салон и кузов F30, система камер, свет фар и окружение. В сценах использованы материалы <a href="https://polyhaven.com/license">Poly Haven · CC0</a>, в том числе Moonlit Golf от Greg Zaal. <a href="licenses/Routes.txt">Список материалов</a>.</p>
+<p>Звук двигателя и окружения собран из обработанных записей Freesound и эффектов студии. <a href="licenses/CREDITS_AUDIO.txt">Авторы, исходные записи, лицензии и изменения</a>.</p>
+<p>Шрифты <a href="licenses/Russo-OFL.txt">Russo One</a>, <a href="licenses/DejaVu-LICENSE.txt">DejaVu</a> и <a href="licenses/NotoSansJP-OFL.txt">VorenJP на основе Noto Sans JP</a>.</p>
+<p id="build">Независимый проект VOREN studio. Права на товарные знаки принадлежат их владельцам.</p>
+</section>
+</article>
+</html>

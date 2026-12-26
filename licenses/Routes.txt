@@ -1,0 +1,33 @@
+NIGHT DRIFT  ·  VOREN studio  ·  2.0
+
+Маршруты
+© OpenStreetMap contributors. Open Database License 1.0 (ODbL).
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Япония, выгрузка Geofabrik от 25 декабря 2026 г.
+https://download.geofabrik.de/asia/japan.html
+
+Производная база дорог и наименований распространяется под ODbL 1.0. Она доступна целиком в папке StreamingAssets и в веб-версии. 
+https://puma320152-glitch.github.io/winter-drift-webgl/routes.json
+Публикация базы не меняет лицензии игры, моделей, звуков, шрифтов или исходных данных рельефа.
+
+Рельеф
+https://registry.opendata.aws/copernicus-dem/
+https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+Игра использует адаптированные осевые линии. Ширина, небольшие изломы и высота покрытия сглажены. Для 29 выбранных трасс добавлены высотная сетка и ориентиры. На прочих дорогах окружение построено по профилю и поперечным уклонам. Декорации, свет, растительность и время года созданы для игры. Некоторые трассы имеют общие отрезки. Для реальной навигации использовать исходные официальные источники.
+
+Формат адаптированных данных
+StreamingAssets/geo.csv содержит код, имена, регион, начало и конец в WGS84, номер пакета pack, байтовое смещение offset, число точек nodes и исходные номера линий OSM. Список привязок к местам находится в StreamingAssets/sights.csv. Все CSV имеют кодировку UTF-8.
+StreamingAssets/Routes/nd-NNNN.bytes — пакеты NDP2. Номер дополняется нулями до четырёх цифр. Числа little endian. По смещению offset лежат nodes записей по восемь байт. Структура Python '<hhh b B'. Пары приращений восток и север в шагах по 5 см суммируются от начальной точки. Третье число задаёт высоту над уровнем моря в дециметрах. Далее поперечный уклон в процентах и признаки. Бит 0 — тоннель, бит 1 — мост.
+У 29 маршрутов x… далее блок NDX1. Заголовок '<4sHHhhhfhH' задаёт сигнатуру, размеры сетки, шаг и начальные смещения восток/север в метрах, относительный уровень воды, базовую отметку в дециметрах, число ориентиров. Дальше матрица int16, строки с юга на север, столбцы с запада на восток. Значение умножается на 0,2 м и складывается с базовой высотой, −32768 означает воду. Следом ориентиры '<HBh' с индексом точки, типом и поперечным смещением в дециметрах.
+
+Материалы
+Poly Haven, CC0 1.0. https://polyhaven.com/license
+Moonlit Golf (Greg Zaal), Asphalt 02 / 04, Asphalt Snow, Japanese Stone Wall, Forest Floor, Aerial Rocks 02, Patterned Concrete Wall, Japanese Cedar Bark, Fir Tree 01, Jacaranda Tree, Tree Small 02. Для игры материалы масштабированы, собраны в слои и перекодированы.
+
+Шрифты, звуки
+Russo One, DejaVu, VorenJP (выборка из Noto Sans JP). См. полные лицензии рядом. Авторство и обработка звуков игры приведены в CREDITS_AUDIO.txt.
+BMW и названия моделей принадлежат своим владельцам. Независимый проект VOREN studio.
