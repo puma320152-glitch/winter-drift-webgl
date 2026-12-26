@@ -73,12 +73,39 @@
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
       }
+      #rotate-hint {
+        display: none;
+        position: fixed;
+        left: 50%;
+        top: max(10px, env(safe-area-inset-top));
+        transform: translateX(-50%);
+        z-index: 40;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 138, 31, 0.85);
+        background: rgba(12, 18, 30, 0.82);
+        color: #F5F7FA;
+        font: 600 14px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        pointer-events: auto;
+        -webkit-tap-highlight-color: transparent;
+      }
+      @media (orientation: portrait) and (max-width: 900px) {
+        #rotate-hint { display: block; }
+        #rotate-hint.hidden { display: none; }
+      }
+      html, body, canvas {
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        touch-action: none;
+      }
       #unity-warning {
         z-index: 30;
       }
     </style>
   </head>
   <body>
+    <div id="rotate-hint">Поверните телефон горизонтально</div>
     <div id="unity-container" class="unity-desktop">
       <div id="unity-fullscreen-container">
         <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
@@ -134,6 +161,7 @@
         productName: "BMW F30 Winter Night Drift",
         productVersion: "1.0.0",
         showBanner: unityShowBanner,
+        devicePixelRatio: 1,
       };
 
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
@@ -182,6 +210,11 @@
             };
 
       document.body.appendChild(script);
+
+      var rotateHint = document.querySelector("#rotate-hint");
+      function hideRotateHint() { rotateHint.classList.add("hidden"); }
+      rotateHint.addEventListener("click", hideRotateHint);
+      rotateHint.addEventListener("touchstart", hideRotateHint, { passive: true });
     </script>
   </body>
 </html>
