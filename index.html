@@ -142,9 +142,9 @@
   }
   canvas.addEventListener('webglcontextlost',()=>fail('Браузер остановил графику. Закрой другие вкладки и перезапусти игру.'));
   const cfg={
-    dataUrl:"Build/399c10f331a3135010e613ff0a5a8ea5.data.unityweb",
+    dataUrl:"Build/3d38ef5c14ccf6bbab89448bb2125ca2.data.unityweb",
     frameworkUrl:"Build/e44279fb78067beca32ae7121c8c245a.framework.js.unityweb",
-    codeUrl:"Build/ff425142b8f9afedc49c0bfb167f9e22.wasm.unityweb",
+    codeUrl:"Build/1a876023f20620a6bf9dc41b99a10e8e.wasm.unityweb",
     streamingAssetsUrl:"StreamingAssets",
     companyName:"VOREN studio",productName:"Night Drift",productVersion:"2.0.0",
     devicePixelRatio:Math.min(window.devicePixelRatio||1,pad.touch?1.55:1.3,
@@ -157,7 +157,7 @@
     hint.textContent=x<.82?'Загружаем трассу':'Прогреваем двигатель';
     $('vertical').textContent=hint.textContent+'  ·  '+pct+'%';
   }
-  const script=document.createElement('script');script.src="Build/baad6a72bfadcec21c3dea26335b94a3.loader.js?v=20261226f";
+  const script=document.createElement('script');script.src="Build/5e860459b5e4999be950cb168eb379ff.loader.js?v=20261226f";
   script.onerror=()=>{restoreAlert();fail('Загрузка прервалась. Проверь интернет.')};
   const NativeAudio=window.AudioContext||window.webkitAudioContext, webAudio=!!NativeAudio;
   let playingAudio=null,GameAudio;
