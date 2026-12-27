@@ -10,7 +10,8 @@ for(let k=1;k<regions.length;k++)$('region').add(new Option(regions[k],k));
 const init=new URLSearchParams(location.search),strip=matchMedia('(max-width:920px)'),normal=$('note').textContent;
 let courses=[],shown=[],active,data,seq=0,loaded=0,cache,page=-1,canvas=null,profile=null,project=null,point=350,announce;
 const rev=()=>$('direction').value==='1' && (active.f&1)===0;
-const states=()=>new URLSearchParams({route:active.id,view:$('cam').value,weather:$('weather').value,...(rev()?{reverse:1}:{})});
+const car=["v41r", "k22s", "s17x", "v62t", "k35n", "k16l", "v32s", "s45t", "s20r", "k24b", "v64x", "s50v"].includes(init.get('car'))?init.get('car'):'';
+const states=()=>new URLSearchParams({route:active.id,...(car?{car}:{}),view:$('cam').value,weather:$('weather').value,...(rev()?{reverse:1}:{})});
 const clickEntry=c=>{select(c);drawer(false);if(strip.matches)window.scrollTo(0,0)};
 function drawer(open){
  document.body.classList.toggle('open',open);$('pick').setAttribute('aria-expanded',String(open));
@@ -124,6 +125,11 @@ function update(){
  $('range').textContent=fmt(p)+' → '+fmt(f)+' м';
  const href=c=>'https://www.openstreetmap.org/?mlat='+c[0]+'&mlon='+c[1]+'#map=15/'+c[0]+'/'+c[1];
  $('start').href=href(back?a.b:a.a); $('finish').href=href(back?a.a:a.b);
+ const photos=new URLSearchParams(q);
+ photos.set('cam',photos.get('view'));
+ photos.delete('view');
+ if(point!==350)photos.set('at',String(Math.round(point*100)));
+ $('collection').href='garage.html?'+photos+'&v=nd370';
  $('mycar').href='./?'+q+'&garage=1';$('lesson').href='./?'+q+'&lesson=1';
  $('go').href='./?'+q;$('preview').href='./?'+q+'&preview=1';
  remember();

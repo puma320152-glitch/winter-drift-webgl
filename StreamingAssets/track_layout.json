@@ -1,6 +1,6 @@
 {
   "meta": {
-    "name": "Winter Drift Night Ring — BMW F30",
+    "name": "Winter Drift Night Ring — VOREN 41R",
     "project": "winter-drift",
     "units": "m",
     "axes": "x, z — горизонтальная плоскость; y = 0 (дорога плоская). +X вправо, +Z вперёд; heading 0 = +Z, положительный heading/yaw — поворот вправо (как в winter_drift_physics_spec.md)",

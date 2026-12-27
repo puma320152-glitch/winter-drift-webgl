@@ -1,41 +1,27 @@
-NIGHT DRIFT · VOREN studio · 3.4
-Автомобили и технические ориентиры
+NIGHT DRIFT · VOREN studio · 3.7
+Машины для горных дорог
 
-Игра создана независимо. Названия производителей и моделей служат для
-идентификации машин. Их использование не означает одобрения производителями.
-Кузова, оптика и приборы построены для этой игры. Салон использует общую
-основу. В обеих BMW руль слева, в семи японских машинах справа.
-Графика, шины, работа трансмиссий, реакции
-подвески и силовые характеристики в игре — художественная и игровая интерпретация.
-Результаты разгона и манёвров в игре к реальным дорогам неприменимы.
+Три вымышленные марки и двенадцать автомобилей с задним приводом.
+Салон, кузова, знаки на руле и решётках, приборы и оптика сделаны для этой игры.
+Данные о размерах и динамике описывают игровую модель.
+У каждой машины есть свои настройки, отдельные рекорды и ссылка на тестовый заезд.
 
-BMW 340i F30
-https://www.press.bmwgroup.com/global/article/attachment/T0234765EN/349813/The_new_BMW_3_Series_Sedan_The_new_BMW_3_Series_Touring_Specifications_EN.pdf#page=8
+VOREN
+  41R   SPORTBACK   ·   3.0  I6 T    ·    ?route=xharuna&car=v41r&preview=1
+  62T   TWIN   ·   3.0  I6 TT    ·    ?route=xharuna&car=v62t&preview=1
+  32S   SPRINT   ·   3.2  I6    ·    ?route=xharuna&car=v32s&preview=1
+  64X   CLUB GT   ·   3.0  I6 TT    ·    ?route=xharuna&car=v64x&preview=1
 
-Nissan Silvia S15 Spec-R
-https://history.nissan.co.jp/ELEMENTS/SPEC/xcsp6.html
+KIRUNE
+  22S   TURBO   ·   2.0  I4 T    ·    ?route=xharuna&car=k22s&preview=1
+  35N   NIGHT   ·   3.5  V6    ·    ?route=xharuna&car=k35n&preview=1
+  16L   LIGHT   ·   1.6  I4    ·    ?route=xharuna&car=k16l&preview=1
+  24B   BOXER   ·   2.4  H4    ·    ?route=xharuna&car=k24b&preview=1
 
-Mazda RX-7 FD3S Type RS
-https://newsroom.mazda.com/en/publicity/release/1998/9812/981215be.html
+SAYREN
+  17X   ROTARY   ·   1.3  ROTOR    ·    ?route=xharuna&car=s17x&preview=1
+  45T   SPORT TOUR   ·   2.5  I6 T    ·    ?route=xharuna&car=s45t&preview=1
+  20R   TARGA   ·   2.0  I4    ·    ?route=xharuna&car=s20r&preview=1
+  50V   ENDURO   ·   5.0  V8    ·    ?route=xharuna&car=s50v&preview=1
 
-Toyota Supra RZ A80
-https://www.toyota.co.jp/jpn/company/history/75years/vehicle_lineage/car/id60006850/index.html
-https://www.toyota.co.jp/jpn/company/history/75years/vehicle_lineage/car/id60006850/news/60006850.pdf
-
-Nissan Fairlady Z Z33 / 350Z
-https://www.nissan-global.com/EN/HERITAGE_COLLECTION/284_fairlady_z_version_st.html
-
-Toyota Sprinter Trueno AE86
-https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60009032/index.html
-https://www.toyota.co.jp/jpn/company/history/75years/vehicle_lineage/car/id60009026B/news/60009026B.pdf#page=13
-
-BMW M3 Coupé E46
-https://www.bmwgroup-classic.com/en/models/bmw-classics/product-description-page.ad-843-1.bmw-m3-coupe-e46.html
-https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-m3-e46-portraet.html
-
-Nissan Skyline 25GT Turbo ER34 · 4 двери
-https://www.nissan-global.com/EN/HERITAGE_COLLECTION/492_skyline_25gt_turbo.html
-Для пика момента в игре принято 35 кгс·м, то есть около 343 Н·м.
-
-Honda S2000 AP1 · 1999
-https://www.honda.co.jp/factbook/auto/s2000/199904/050.html
+Права на исходные данные дорог, изображения поверхности, звук и шрифты перечислены в соседних файлах.

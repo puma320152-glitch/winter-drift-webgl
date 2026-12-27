@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e16">
+<title>Автопарк · Night Drift</title>
+<link rel="icon" href="mark.svg">
+<link rel="apple-touch-icon" href="touch.png">
+<link rel="preload" href="RussoOne.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Russo;src:url(RussoOne.ttf) format('truetype');font-display:swap}
+:root{--sky:#89e6ef;--paper:#f2f6fa;--line:#25313f;--low:#a4b3c4;--accent:#ffb559;color-scheme:dark}
+*{box-sizing:border-box}html{background:#080e16;scrollbar-color:#314052 #080e16}body{margin:0;color:var(--paper);font:15px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif;background:radial-gradient(64% 53% at 59% 0%,#15233470,transparent);min-height:100vh;min-height:100dvh;overflow-x:hidden}
+a,button{color:inherit;cursor:pointer;font:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:0;background:none;padding:0;outline-offset:3px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+main,header,footer{margin:0 auto;width:min(1400px,100%);padding-inline:max(4.3vw,16px,env(safe-area-inset-left)) max(4.3vw,16px,env(safe-area-inset-right))}
+header{display:flex;align-items:center;justify-content:space-between;padding-block:calc(17px + env(safe-area-inset-top)) 17px}
+header nav,.game,.site,header a,.link{display:flex;align-items:center;gap:.55em}header nav{gap:clamp(16px,3vw,40px)}
+.site{font:19px/.86 Russo,sans-serif;letter-spacing:-.036em;font-style:italic;white-space:nowrap;gap:0}.site img{margin-right:10px}.site b{font-weight:400;color:var(--sky)}
+header nav a,.link{font-size:13px;font-weight:650;color:#c3d2e1}header nav a:last-child{color:var(--sky)}
+svg{width:1.23em;height:1.23em;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+main{padding-top:5px}.hero{display:grid;grid-template-columns:34% 63%;grid-template-rows:auto 1fr;grid-template-areas:"title image" "info image";justify-content:space-between;position:relative}
+.heading{grid-area:title;padding-top:clamp(12px,1.7vw,40px)}
+.eyebrow,.name,.price,.switch button,.cta,.chip,.all,.val,.number,small,footer{font-family:Russo,sans-serif;font-weight:400}
+.eyebrow{display:flex;gap:11px;align-items:center;font-size:12px;letter-spacing:.14em;color:var(--low);text-transform:uppercase}
+.eyebrow::before{content:"";height:2px;width:26px;background:var(--accent)}
+.eyebrow span{color:var(--accent);font-variant-numeric:tabular-nums}.eyebrow b{opacity:.48;font-weight:400}
+h1{margin:clamp(14px,1.6vw,26px) 0 0;transform:skewX(-9deg);width:fit-content;line-height:.92;letter-spacing:-.045em}
+.name{display:block;color:var(--sky);letter-spacing:.08em;font-size:clamp(17px,1.85vw,30px);font-weight:400;padding-left:3px}
+.number{font-size:clamp(65px,7vw,113px);margin-right:.14em;letter-spacing:-.05em}
+.chip{font-size:clamp(13px,1.32vw,21px);letter-spacing:.01em;color:#d4e3ef}
+.sub{font-size:14px;color:var(--low);margin:10px 0 0}.sub span{color:#deebf4}
+.info{grid-area:info;padding-bottom:6px}
+.values{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(16px,2vw,29px);padding-top:14px;border-top:1px solid var(--line)}
+.metric{font-size:12px;color:var(--low);line-height:1.28;white-space:nowrap}.val{display:block;color:var(--paper);font-size:clamp(18px,1.72vw,26px);font-variant-numeric:tabular-nums}.val small{font:400 .59em/1 Russo;color:#bad1de}
+#hint{color:#c1ccdb;margin:clamp(14px,1.75vw,26px) 0;font-size:clamp(14px,1.05vw,16px);max-width:40ch;min-height:4.5em;text-wrap:pretty;line-height:1.5}
+.go{display:flex;gap:10px;align-items:center}.cta{min-height:47px;font-size:clamp(13px,1.05vw,16px);display:flex;align-items:center;justify-content:center;gap:10px;border-radius:6px;flex:1;background:#192535;white-space:nowrap}
+.cta.primary{background:var(--accent);color:#171717;flex:1.25}
+.cta.primary svg{stroke-width:2.4}.cta:hover{filter:brightness(112%)}
+.frame{grid-area:image;align-self:center;margin:0;min-width:0}.photo{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#111d2a;touch-action:pan-y pinch-zoom;box-shadow:0 10px 30px #02091340;outline:1px solid #d4edff15;outline-offset:-1px}.photo img{display:block;width:100%;height:100%;object-fit:cover;user-select:none}
+.shots,.switch,.arrows{display:flex;align-items:center;gap:4px}
+.shots{justify-content:space-between;padding-top:10px}.switch button,.arrows button{display:flex;align-items:center;justify-content:center;min-height:40px;color:var(--low);border-radius:5px;font-size:13px;padding:6px 16px}
+.switch [aria-pressed=true]{background:#20313f;color:var(--sky)}
+.arrows button{width:46px;border:1px solid #364352;color:#e7f1f8;padding:0}.arrows svg{width:22px;height:22px}
+.browse{margin-top:clamp(22px,3.1vw,44px);border-top:1px solid var(--line)}
+.filter{display:flex;justify-content:space-between;align-items:center;padding:17px 0 14px;gap:14px}.all{margin:0;font-size:clamp(16px,1.5vw,24px);display:flex;align-items:center;gap:10px}
+#count{font:13px Russo;color:var(--low);padding:4px 7px;border-radius:5px;background:#1a2534}
+#brands button{font-size:12px;letter-spacing:.04em}
+#list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.unit{min-width:0;background:linear-gradient(135deg,#1a2837,#101824);box-shadow:inset 0 0 0 1px #3b4e5a66;border-radius:9px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px 10px}
+.unit img{width:100%;aspect-ratio:16/8;object-fit:contain;filter:drop-shadow(0 7px 5px #05070a99);pointer-events:none}
+.unit span{font:clamp(11px,1vw,16px)/1.4 Russo;color:#adbdcf}.unit strong{color:var(--paper);font-weight:400}
+.unit[aria-current=true]{box-shadow:inset 0 0 0 2px var(--sky);background:radial-gradient(ellipse at center 120%,#2b5664,#142534)}
+.unit[aria-current=true] span{color:var(--sky)}
+footer{display:flex;justify-content:space-between;gap:17px;align-items:center;padding-top:28px;padding-bottom:max(24px,env(safe-area-inset-bottom));font:12px/1.6 system-ui;color:#8599af}footer a{text-decoration:underline;text-underline-offset:3px}
+@media(hover:hover){.switch button:hover,.arrows button:hover,.unit:hover{background-color:#1b2c3c;color:white}.unit img{transition:transform .22s}.unit:hover img{transform:translateY(-3px)}header a:hover{color:white}}
+@media(min-width:1500px){main,header,footer{padding-inline:58px}}
+@media(max-width:1060px){.hero{grid-template-columns:36% 61%}.switch button{padding-inline:12px}.chip{font-size:13px}.cta{padding:0 9px;gap:6px;min-height:43px}.name{font-size:17px}#hint{font-size:14px}.sub{font-size:12px}.val{font-size:18px}.metric{font-size:11px}#list{grid-template-columns:repeat(4,minmax(0,1fr))}.unit span{font-size:14px}}
+@media(max-width:930px) and (orientation:landscape){main,header,footer{padding-inline:max(15px,env(safe-area-inset-left)) max(15px,env(safe-area-inset-right))}header{padding-block:8px 5px}.heading{padding-top:1px}.hero{grid-template-columns:39% 59%}.eyebrow{font-size:10px}.number{font-size:50px}.name{font-size:15px}.chip{font-size:12px}h1{margin-top:9px}.values{margin-top:8px;padding-top:8px}.sub{margin-top:4px}#hint{font-size:12px;margin:9px 0;line-height:1.35;min-height:4.2em}.site{font-size:17px}.switch button{font-size:11px;padding:6px 9px}.arrows button{width:40px}.arrows{gap:6px}.shots{padding-top:5px}.cta{font-size:12px;gap:6px;min-height:38px}.browse{margin-top:14px}#list{grid-template-columns:repeat(4,minmax(0,1fr))}.val{font-size:16px}.metric{font-size:11px}.unit span{font-size:12px}}
+@media(max-width:740px) and (orientation:portrait),(max-width:535px),(min-width:741px) and (max-width:900px) and (orientation:portrait){
+ header{padding-block:calc(10px + env(safe-area-inset-top)) 10px}.site{font-size:16px}.site img{width:27px;height:27px;margin-right:6px}header nav{gap:14px}header nav a{font-size:12px}header nav a:first-child svg{display:none}
+ .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"title" "image" "info"}.heading{padding-top:6px}.eyebrow{font-size:10px;gap:9px}
+ h1{margin-top:8px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}.number{font-size:clamp(36px,10vw,60px);line-height:1;margin:0}.name{font-size:clamp(23px,6vw,34px);letter-spacing:.015em;padding:0}.chip{font-size:12px}.sub{font-size:12px;margin:4px 0 10px}
+ .photo{border-radius:10px}.shots{padding-top:7px}.switch,.arrows{gap:3px}.arrows button{width:39px}.switch button{font-size:12px;padding:5px 10px}.values{margin-top:11px;padding-top:12px}.metric{font-size:12px}.val{font-size:21px}#hint{margin:13px 0 16px;font-size:14px;min-height:3em;max-width:none}.info{padding-bottom:0}.cta{min-height:46px;font-size:14px}
+ .browse{margin-top:19px}.filter{flex-direction:column;align-items:flex-start;gap:7px;padding:13px 0 9px}#brands{width:100%;justify-content:space-between}#brands button{font-size:11px;padding:6px 10px}#list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.unit{padding:5px 4px 8px}.unit span{font-size:clamp(10px,2.8vw,15px)}.all{font-size:16px}footer{font-size:11px;flex-direction:column;align-items:start;gap:6px}
+}
+@media(max-width:364px){.site img{display:none}.site{font-size:15px}.number{font-size:33px}.name{font-size:21px}.chip{font-size:11px}.sub{font-size:11.5px}.switch button{font-size:11px;padding-inline:8px}#brands button{padding-inline:6px}.metric{font-size:11px}.val{font-size:18px}.unit span{font-size:9px}}
+@media(min-width:536px) and (max-width:650px) and (orientation:landscape){
+ header{padding-block:3px 1px}header nav{gap:14px}.site{font-size:15px}.site img{width:23px}.hero{grid-template-columns:40% 58%}
+ .heading{padding-top:0}.eyebrow{font-size:9px}.number{font-size:39px}.chip{font-size:10px}.name{font-size:13px}
+ .sub{margin-top:3px;font-size:11px}h1{margin-top:6px}.go{gap:5px}.cta{gap:4px;font-size:11px;padding:0 6px}
+ #hint{font-size:11px;margin:7px 0;line-height:1.3}.switch button{padding-inline:6px}.arrows{gap:3px}.arrows button{width:36px}
+ .browse{margin-top:10px}.all{font-size:14px}.val{font-size:15px}.unit span{font-size:10px}
+}
+.photo[aria-busy="true"] img{opacity:.4}
+.photo[aria-busy="true"]:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#111d2a40,#15233180,#111d2a40);pointer-events:none}
+@media(prefers-reduced-motion:reduce){.unit img{transition:none}}
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></symbol>
+<symbol id="adjust" viewBox="0 0 24 24"><path d="M4 6h9m5 0h2M4 12h2m5 0h9M4 18h9m5 0h2"/><circle cx="15.5" cy="6" r="2.4"/><circle cx="8.5" cy="12" r="2.4"/><circle cx="15.5" cy="18" r="2.4"/></symbol>
+</svg>
+<header>
+ <a class="site" href="./"><img alt="" src="mark.svg" width="32" height="32">NIGHT&nbsp;<b>DRIFT</b></a>
+ <nav><a id="map" href="atlas.html">Карта трасс</a><a href="./" id="play">В игру <svg aria-hidden="true"><use href="#right"/></svg></a></nav>
+</header>
+<main>
+<div class="hero" id="hero">
+ <div class="heading">
+  <div class="eyebrow">Автопарк <span id="sequence">01</span><b>/</b> 12</div>
+  <h1 aria-live="polite"><span class="name" id="brand">VOREN</span> <span class="number" id="number">41R</span> <span class="chip" id="grade">SPORTBACK</span></h1>
+  <p class="sub"><span id="spec"></span>　·　<span id="seat"></span></p>
+ </div>
+ <figure class="frame">
+   <div class="photo" id="photo"><img id="car" width="1296" height="729" draggable="false" alt="VOREN 41R"></div>
+   <figcaption class="shots">
+    <div class="switch" id="angles" role="group" aria-label="Ракурс">
+      <button data-key="front" aria-pressed="true">Спереди</button><button data-key="back" aria-pressed="false">Сзади</button><button data-key="inside" aria-pressed="false">За рулём</button>
+    </div>
+    <div class="arrows"><button id="prev" aria-label="Предыдущая машина"><svg><use href="#left"/></svg></button><button id="next" aria-label="Следующая машина"><svg><use href="#right"/></svg></button></div>
+   </figcaption>
+ </figure>
+ <div class="info">
+  <div class="values">
+   <div class="metric"><span class="val"><span id="ps"></span> <small>л.с.</small></span>Мощность</div>
+   <div class="metric"><span class="val"><span id="nm"></span> <small>Н·м</small></span>Момент</div>
+   <div class="metric"><span class="val"><span id="kg"></span> <small>кг</small></span>Масса</div>
+  </div>
+  <p id="hint"></p>
+  <div class="go"><a class="cta primary" href="./" id="drive">На старт <svg aria-hidden="true"><use href="#right"/></svg></a><a class="cta" href="./?garage=1" id="tune"><svg aria-hidden="true"><use href="#adjust"/></svg>Настроить</a></div>
+ </div>
+</div>
+<div class="browse">
+ <div class="filter"><h2 class="all">Задний привод <span id="count">12</span></h2>
+ <div class="switch" id="brands" role="group" aria-label="Марка">
+ <button data-key="" aria-pressed="true">ВСЕ</button><button data-key="VOREN" aria-pressed="false">VOREN</button><button data-key="KIRUNE" aria-pressed="false">KIRUNE</button><button data-key="SAYREN" aria-pressed="false">SAYREN</button></div></div>
+ <div id="list"></div>
+</div>
+<noscript>Чтобы посмотреть машины, включи JavaScript.</noscript>
+</main>
+<footer><span>Night Drift　·　VOREN studio　·　Кадры из игры</span><a href="sources.html">Данные, материалы и авторы</a></footer>
+<script>
+'use strict'
+const cars=[{"id":"v41r","brand":"VOREN","number":"41R","year":2018,"engine":"3.0 · I6T","grade":"SPORTBACK","power":326,"torque":450,"mass":1540,"rpm":6800,"wb":2810,"seat":"слева","shape":"Спортбек","hint":"Длинная база помогает удержать дугу. На выходе прибавляй газ ровно, без рывка."},{"id":"k22s","brand":"KIRUNE","number":"22S","year":2003,"engine":"2.0 · I4T","grade":"TURBO","power":250,"torque":275,"mass":1240,"rpm":7400,"wb":2525,"seat":"справа","shape":"Турбокупе","hint":"Мотору нужно время на наддув. Начинай добавлять газ чуть раньше, чем распрямишь руль."},{"id":"s17x","brand":"SAYREN","number":"17X","year":2006,"engine":"1.3 · Ротор","grade":"ROTARY","power":280,"torque":314,"mass":1280,"rpm":8000,"wb":2425,"seat":"справа","shape":"Роторное купе","hint":"Быстро меняет направление. На связке поворотов поймай машину коротким движением руля."},{"id":"v62t","brand":"VOREN","number":"62T","year":2001,"engine":"3.0 · I6TT","grade":"TWIN","power":280,"torque":431,"mass":1490,"rpm":7000,"wb":2550,"seat":"справа","shape":"Гран-турер","hint":"Две турбины дают тягу уже в середине диапазона. Раскрывай газ по мере выхода из поворота."},{"id":"k35n","brand":"KIRUNE","number":"35N","year":2008,"engine":"3.5 · V6","grade":"NIGHT","power":280,"torque":363,"mass":1450,"rpm":6650,"wb":2650,"seat":"справа","shape":"Спорткупе","hint":"Атмосферный V6 сразу откликается на газ. Удерживай угол небольшими движениями педали."},{"id":"k16l","brand":"KIRUNE","number":"16L","year":1987,"engine":"1.6 · I4","grade":"LIGHT","power":130,"torque":149,"mass":940,"rpm":7650,"wb":2400,"seat":"справа","shape":"Хэтчбек","hint":"Самая лёгкая в гараже. Сохраняй скорость на входе и используй перенос веса для начала заноса."},{"id":"v32s","brand":"VOREN","number":"32S","year":2005,"engine":"3.2 · I6","grade":"SPRINT","power":343,"torque":365,"mass":1495,"rpm":8050,"wb":2731,"seat":"слева","shape":"Купе","hint":"Рядная шестёрка любит обороты. На подъёме держи стрелку выше 5 000 и переключайся до поворота."},{"id":"s45t","brand":"SAYREN","number":"45T","year":2002,"engine":"2.5 · I6T","grade":"SPORT TOUR","power":280,"torque":343,"mass":1450,"rpm":7100,"wb":2665,"seat":"справа","shape":"Спорт-универсал","hint":"На длинной дуге держи ровную тягу. Перед перекладкой оставь место для движения кормы."},{"id":"s20r","brand":"SAYREN","number":"20R","year":2007,"engine":"2.0 · I4","grade":"TARGA","power":250,"torque":218,"mass":1240,"rpm":9000,"wb":2400,"seat":"справа","shape":"Тарга","hint":"Высокооборотный мотор и короткая база. Работай на пониженной передаче и мягко возвращай руль."},{"id":"k24b","brand":"KIRUNE","number":"24B","year":2023,"engine":"2.4 · H4","grade":"BOXER","power":235,"torque":250,"mass":1270,"rpm":7500,"wb":2575,"seat":"справа","shape":"Купе","hint":"Оппозитный мотор и низкий центр тяжести. Попробуй коротко отпустить газ перед входом в вираж."},{"id":"v64x","brand":"VOREN","number":"64X","year":2020,"engine":"3.0 · I6TT","grade":"CLUB GT","power":431,"torque":550,"mass":1497,"rpm":7600,"wb":2812,"seat":"слева","shape":"Гран-турер","hint":"Мотор тянет с низких оборотов. Чтобы увеличить угол заноса, хватит короткого нажатия на газ."},{"id":"s50v","brand":"SAYREN","number":"50V","year":2021,"engine":"5.0 · V8","grade":"ENDURO","power":450,"torque":529,"mass":1743,"rpm":7500,"wb":2720,"seat":"слева","shape":"Фастбек","hint":"Мощный V8 и тяжёлый кузов. Начинай перекладку заранее и следи за пробуксовкой на выходе."}]
+const by=id=>document.getElementById(id)
+const query=new URLSearchParams(location.search)
+const validAngle=['front','back','inside']
+const plan=new URLSearchParams()
+if(/^[a-z0-9_-]{1,40}$/i.test(query.get('route')||'')){
+  plan.set('route',query.get('route'))
+  if(['rain','dry','damp'].includes(query.get('weather')))plan.set('weather',query.get('weather'))
+  if(query.get('reverse')==='1')plan.set('reverse','1')
+}
+const camera=/^[0-4]$/.test(query.get('cam')||'')?query.get('cam'):''
+const photo=by('photo'),img=by('car')
+function loaded(){photo.setAttribute('aria-busy','false')}
+img.addEventListener('load',loaded)
+img.addEventListener('error',loaded)
+let angle=validAngle.includes(query.get('view'))?query.get('view'):(camera==='0'?'inside':'front')
+let selected=cars.find(c=>c.id===query.get('car'))||cars[0],group='',start=null
+const where=()=>group?cars.filter(c=>c.brand===group):cars
+const put=(k,v)=>by(k).textContent=v
+function show(update=true){
+  const c=selected
+  const ix=cars.indexOf(c)
+  const alt={front:'Спереди',back:'Сзади',inside:'Вид из салона'}
+  const title=c.brand+' '+c.number
+  document.title=title+' · Night Drift'
+  put('sequence',String(ix+1).padStart(2,'0'))
+  put('brand',c.brand)
+  put('number',c.number)
+  put('grade',c.grade)
+  put('spec',c.year+'   ·   '+c.engine.replace('.',',').replace(' · ',' л  ·  '))
+  put('seat','Руль '+c.seat)
+  put('ps',c.power)
+  put('kg',c.mass.toLocaleString('ru-RU'))
+  put('nm',c.torque)
+  put('hint',c.hint)
+  by('car').alt=title+'. '+alt[angle]+'.'
+  photo.setAttribute('aria-busy','true')
+  img.src='cars/'+c.id+'-'+angle+'.webp'
+  if(img.complete)loaded()
+  const route=new URLSearchParams(plan)
+  if(!route.has('route'))route.set('route','xharuna')
+  route.set('view',camera|| (angle==='inside'?'0':'1'))
+  route.set('v','nd370')
+  const target='./?car='+c.id+'&'+route
+  by('play').href=by('drive').href=target
+  by('tune').href=target+'&garage=1'
+  if(/^[0-9]{1,6}$/.test(query.get('at')||''))route.set('at',query.get('at'))
+  by('map').href='atlas.html?car='+c.id+'&'+route
+  for(const b of by('list').children)b.setAttribute('aria-current',String(b.dataset.id===c.id))
+  for(const b of by('angles').children)b.setAttribute('aria-pressed',String(b.dataset.key===angle))
+  for(const b of by('brands').children)b.setAttribute('aria-pressed',String(b.dataset.key===group))
+  if(update&&location.protocol!=='file:'){
+    const url=new URL(location.href)
+    url.searchParams.set('car',c.id)
+    if(angle==='front')url.searchParams.delete('view')
+    else url.searchParams.set('view',angle)
+    history.replaceState(null,'',url.href)
+  }
+}
+function tiles(){
+  const set=where()
+  by('list').replaceChildren()
+  put('count',set.length)
+  for(const c of set){
+    const button=document.createElement('button'),img=document.createElement('img')
+    img.alt=''
+    img.src='cars/'+c.id+'-tile.webp'
+    button.className='unit'
+    button.dataset.id=c.id
+    let label=document.createElement('span'),strong=document.createElement('strong')
+    strong.textContent=c.number
+    label.append(c.brand+' ',strong)
+    button.append(img,label)
+    button.onclick=()=>{
+      selected=c
+      show()
+      if(by('hero').getBoundingClientRect().top<0)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+    }
+    by('list').append(button)
+  }
+}
+function next(dir){
+  const set=where()
+  selected=set[(set.indexOf(selected)+set.length+dir)%set.length]
+  show()
+}
+by('prev').onclick=()=>next(-1)
+by('next').onclick=()=>next(1)
+for(const b of by('angles').children)b.onclick=()=>{angle=b.dataset.key;show()}
+for(const b of by('brands').children)b.onclick=()=>{
+  group=b.dataset.key
+  if(!where().includes(selected))selected=where()[0]
+  tiles()
+  show()
+}
+by('photo').addEventListener('pointerdown',e=>{
+  if(!e.isPrimary){start=null;return}
+  if(e.pointerType!=='mouse'||e.button===0){
+    start=[e.clientX,e.clientY]
+    by('photo').setPointerCapture(e.pointerId)
+  }
+})
+by('photo').addEventListener('pointerup',e=>{
+  if(!start||!e.isPrimary)return
+  const dx=e.clientX-start[0],dy=e.clientY-start[1]
+  start=null
+  if(Math.abs(dx)>34&&Math.abs(dx)>Math.abs(dy)*1.6)next(dx<0?1:-1)
+})
+by('photo').addEventListener('pointercancel',()=>start=null)
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault()
+    next(e.key==='ArrowRight'?1:-1)
+    if(document.activeElement.closest('.unit'))by('list').querySelector('[aria-current="true"]').focus({preventScroll:true})
+  }
+})
+tiles()
+show(false)
+</script>
+</body>
+</html>

@@ -1,12 +1,12 @@
 # Night Drift · VOREN studio · звук
 
-## Версия 3.0
+## Веб-версия 3.7
 
-Для Silvia S15, RX-7 FD3S, Supra A80, 350Z Z33 и Trueno AE86 в папке
-Resources/Engines добавлены десять звуковых петель холостого хода и нагрузки.
-Оригинальный программный синтез VOREN studio. Генератор входит в исходный проект
-под именем Tools/pass_engines.py. Обороты, нагрузка, сцепление и работа турбин
-влияют на микс во время езды. Для 340i осталась пара six_idle и six_load.
+Моторы VOREN, KIRUNE и SAYREN созданы синтезом. В игре 12 пар петель,
+по одной на холостой ход и на нагрузку. Звучание меняется вместе с
+оборотами двигателя, тягой, давлением наддува и работой сцепления.
+Архивные аудиозаписи ниже перечислены для сохранения атрибуции авторов.
+Упоминания автомобилей в названиях звуков относятся только к метаданным записей.
 
 ## Версия 2.1
 
@@ -23,8 +23,6 @@ Resources/Engines добавлены десять звуковых петель 
 
 | Файл | Лицензия | Атрибуция обязательна |
 |---|---|---|
-| `SFX/engine_idle.ogg` | CC BY 4.0 | да |
-| `SFX/engine_rev_loop.ogg` | CC BY 4.0 | да |
 | `SFX/snow_slide_loop.ogg` | CC BY 3.0 | да |
 | `SFX/wind_blizzard_loop.ogg` | CC BY 4.0 | да |
 | `SFX/snowbank_hit.ogg` | CC BY 4.0 | да |
@@ -34,8 +32,6 @@ Resources/Engines добавлены десять звуковых петель 
 
 ## Атрибуция CC-BY (разместить в титрах / описании игры на площадках)
 
-1. "Toyota Altezza Lexus IS200 1G-FE Cold Start, idling, accelerate, turn off" by qopsinonstudios (https://freesound.org/people/qopsinonstudios/sounds/768643/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: trimmed to a steady idle section, looped with crossfade, high-pass filtered, loudness normalized.
-2. "VEHEngi-HYUNDAI KONA_Engine Static 3000Rpm Interior 01_KVV AUDIO_FREE" by KVV_Audio (https://freesound.org/people/KVV_Audio/sounds/845610/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: trimmed, looped with crossfade, high-pass filtered, loudness normalized.
 3. "Ice Block - Sliding, Crunching, Scraping.wav" by Percy Duke (https://freesound.org/people/Percy%20Duke/sounds/420634/), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Modified: trimmed, looped with crossfade, high-pass filtered, gentle saturation, loudness normalized.
 4. "011 - Winter Wind C" by Trashcan_Studios (https://freesound.org/people/Trashcan_Studios/sounds/783602/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: trimmed, looped with crossfade, low-pass filtered to imitate a closed cabin, loudness normalized.
 5. "SNOWImpt-Samsung Galaxy Smartphone, CU_Snowball, Hit_Nicholas Judy_TDC" by designerschoice (https://freesound.org/people/designerschoice/sounds/810789/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: trimmed, low-pass filtered, faded, peak normalized.
@@ -103,7 +99,7 @@ Resources/Engines добавлены десять звуковых петель 
 | `SFX/gear_shift_snap.wav` | производный от CC0 1.0 и CC BY 4.0 | да (из-за `exhaust_pop.ogg`) |
 | `SFX/studded_tire_crunch.wav` | производный от CC BY 3.0 / CC BY 4.0 | да (по исходникам ниже) |
 
-- `gear_shift_snap.wav` — щелчок подрулевого лепестка + приглушённый хлопок ZF8 (44.1 кГц, mono, 16-bit PCM, 0.25 с). Щелчок из `handbrake_click.ogg`: «Handbrake Engage, Disengage» by microman502 (https://freesound.org/people/microman502/sounds/818295/), CC0 1.0. Хлопок из `exhaust_pop.ogg`: «Audi R8 Idling Reving Backfire.wav» by Jonas_Jocys (https://freesound.org/people/Jonas_Jocys/sounds/457733/), CC BY 4.0 (пункт 6). Изменено: обрезка, HPF/LPF ~1050 Гц, быстрое затухание, сведение со сдвигом ~30 мс.
+- `gear_shift_snap.wav` — щелчок подрулевого лепестка + приглушённый хлопок при смене передачи (44.1 кГц, mono, 16-bit PCM, 0.25 с). Щелчок из `handbrake_click.ogg`: «Handbrake Engage, Disengage» by microman502 (https://freesound.org/people/microman502/sounds/818295/), CC0 1.0. Хлопок из `exhaust_pop.ogg`: «Audi R8 Idling Reving Backfire.wav» by Jonas_Jocys (https://freesound.org/people/Jonas_Jocys/sounds/457733/), CC BY 4.0 (пункт 6). Изменено: обрезка, HPF/LPF ~1050 Гц, быстрое затухание, сведение со сдвигом ~30 мс.
 - `studded_tire_crunch.wav` — бесшовный луп хруста шипованных шин по обледенелому насту (44.1 кГц, mono, 16-bit PCM, 3.0 с, кроссфейд стыка 0.4 с). Собран из `snow_slide_loop.ogg` (Percy Duke, CC BY 3.0, пункт 3) и `snow_roll_loop.ogg` («bumpy windy winter drive med sens.wav» by alex36917, CC BY 4.0, пункт 7): полосовая фильтрация и подчёркнутая средне-высокая текстура шипов. Исходники изменены.
 
 ## v16 Final (итерация 25/25)
@@ -113,5 +109,5 @@ Resources/Engines добавлены десять звуковых петель 
 | `SFX/hazard_relay_tick.wav` | CC0 1.0 (оригинальный процедурный синтез VOREN studio) | нет |
 | `SFX/new_record_fanfare.wav` | CC0 1.0 (оригинальный процедурный синтез VOREN studio) | нет |
 
-- `hazard_relay_tick.wav` — мягкий щелчок реле поворотников/аварийки BMW F30 (44.1 кГц, mono, 16-bit PCM, 0.12 с), синтезирован процедурно, сторонних записей не содержит.
+- `hazard_relay_tick.wav` — мягкий щелчок реле поворотников и аварийной сигнализации (44.1 кГц, mono, 16-bit PCM, 0.12 с), синтезирован процедурно, сторонних записей не содержит.
 - `new_record_fanfare.wav` — сдержанный восходящий аккорд нового рекорда на финише (44.1 кГц, mono, 16-bit PCM, 1.10 с), синтезирован процедурно, сторонних записей не содержит.

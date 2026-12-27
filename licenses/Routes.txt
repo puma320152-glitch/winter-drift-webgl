@@ -30,4 +30,4 @@ Moonlit Golf (Greg Zaal), Asphalt 02 / 04, Asphalt Snow, Japanese Stone Wall, Fo
 
 Шрифты, звуки
 Russo One, DejaVu, VorenJP (выборка из Noto Sans JP). См. полные лицензии рядом. Авторство и обработка звуков игры приведены в CREDITS_AUDIO.txt.
-BMW и названия моделей принадлежат своим владельцам. Независимый проект VOREN studio.
+Автопарк Night Drift создан для этой игры. Независимый проект VOREN studio.
