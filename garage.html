@@ -112,7 +112,7 @@ footer{display:flex;justify-content:space-between;gap:17px;align-items:center;pa
    <div class="metric"><span class="val"><span id="kg"></span> <small>кг</small></span>Масса</div>
   </div>
   <p id="hint"></p>
-  <div class="go"><a class="cta primary" href="./" id="drive">На старт <svg aria-hidden="true"><use href="#right"/></svg></a><a class="cta" href="./?garage=1" id="tune"><svg aria-hidden="true"><use href="#adjust"/></svg>Настроить</a></div>
+  <div class="go"><a class="cta primary" href="./" id="drive">В меню <svg aria-hidden="true"><use href="#right"/></svg></a><a class="cta" href="./?tune=1" id="tune"><svg aria-hidden="true"><use href="#adjust"/></svg>Настроить</a></div>
  </div>
 </div>
 <div class="browse">
@@ -168,10 +168,10 @@ function show(update=true){
   const route=new URLSearchParams(plan)
   if(!route.has('route'))route.set('route','xharuna')
   route.set('view',camera|| (angle==='inside'?'0':'1'))
-  route.set('v','nd370')
+  route.set('v','nd380')
   const target='./?car='+c.id+'&'+route
   by('play').href=by('drive').href=target
-  by('tune').href=target+'&garage=1'
+  by('tune').href=target+'&tune=1'
   if(/^[0-9]{1,6}$/.test(query.get('at')||''))route.set('at',query.get('at'))
   by('map').href='atlas.html?car='+c.id+'&'+route
   for(const b of by('list').children)b.setAttribute('aria-current',String(b.dataset.id===c.id))

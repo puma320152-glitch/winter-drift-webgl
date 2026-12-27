@@ -1,27 +1,29 @@
-NIGHT DRIFT · VOREN studio · 3.7
+NIGHT DRIFT · VOREN studio · 3.8
 Машины для горных дорог
 
 Три вымышленные марки и двенадцать автомобилей с задним приводом.
 Салон, кузова, знаки на руле и решётках, приборы и оптика сделаны для этой игры.
 Данные о размерах и динамике описывают игровую модель.
-У каждой машины есть свои настройки, отдельные рекорды и ссылка на тестовый заезд.
+У каждой машины есть свои настройки и отдельные рекорды. В главном меню
+открой «Тюнинг», выбери «Дрифт» либо «Дождь» и нажми «Применить».
+Ссылки ниже откроют меню с выбранной машиной. Обзор трассы запускается отдельно.
 
 VOREN
-  41R   SPORTBACK   ·   3.0  I6 T    ·    ?route=xharuna&car=v41r&preview=1
-  62T   TWIN   ·   3.0  I6 TT    ·    ?route=xharuna&car=v62t&preview=1
-  32S   SPRINT   ·   3.2  I6    ·    ?route=xharuna&car=v32s&preview=1
-  64X   CLUB GT   ·   3.0  I6 TT    ·    ?route=xharuna&car=v64x&preview=1
+  41R   SPORTBACK   ·   3.0  I6 T    ·    ?route=xharuna&car=v41r
+  62T   TWIN   ·   3.0  I6 TT    ·    ?route=xharuna&car=v62t
+  32S   SPRINT   ·   3.2  I6    ·    ?route=xharuna&car=v32s
+  64X   CLUB GT   ·   3.0  I6 TT    ·    ?route=xharuna&car=v64x
 
 KIRUNE
-  22S   TURBO   ·   2.0  I4 T    ·    ?route=xharuna&car=k22s&preview=1
-  35N   NIGHT   ·   3.5  V6    ·    ?route=xharuna&car=k35n&preview=1
-  16L   LIGHT   ·   1.6  I4    ·    ?route=xharuna&car=k16l&preview=1
-  24B   BOXER   ·   2.4  H4    ·    ?route=xharuna&car=k24b&preview=1
+  22S   TURBO   ·   2.0  I4 T    ·    ?route=xharuna&car=k22s
+  35N   NIGHT   ·   3.5  V6    ·    ?route=xharuna&car=k35n
+  16L   LIGHT   ·   1.6  I4    ·    ?route=xharuna&car=k16l
+  24B   BOXER   ·   2.4  H4    ·    ?route=xharuna&car=k24b
 
 SAYREN
-  17X   ROTARY   ·   1.3  ROTOR    ·    ?route=xharuna&car=s17x&preview=1
-  45T   SPORT TOUR   ·   2.5  I6 T    ·    ?route=xharuna&car=s45t&preview=1
-  20R   TARGA   ·   2.0  I4    ·    ?route=xharuna&car=s20r&preview=1
-  50V   ENDURO   ·   5.0  V8    ·    ?route=xharuna&car=s50v&preview=1
+  17X   ROTARY   ·   1.3  ROTOR    ·    ?route=xharuna&car=s17x
+  45T   SPORT TOUR   ·   2.5  I6 T    ·    ?route=xharuna&car=s45t
+  20R   TARGA   ·   2.0  I4    ·    ?route=xharuna&car=s20r
+  50V   ENDURO   ·   5.0  V8    ·    ?route=xharuna&car=s50v
 
 Права на исходные данные дорог, изображения поверхности, звук и шрифты перечислены в соседних файлах.

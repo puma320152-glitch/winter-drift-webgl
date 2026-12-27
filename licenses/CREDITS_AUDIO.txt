@@ -1,23 +1,83 @@
 # Night Drift · VOREN studio · звук
 
-## Веб-версия 3.7
+## Моторы VOREN, KIRUNE и SAYREN · версия 3.8
 
-Моторы VOREN, KIRUNE и SAYREN созданы синтезом. В игре 12 пар петель,
-по одной на холостой ход и на нагрузку. Звучание меняется вместе с
-оборотами двигателя, тягой, давлением наддува и работой сцепления.
-Архивные аудиозаписи ниже перечислены для сохранения атрибуции авторов.
-Упоминания автомобилей в названиях звуков относятся только к метаданным записей.
+Петли моторов собраны из натурных записей на Freesound. У каждой из 12 машин
+четыре слоя. Холостой ход, тяга, высокие обороты и торможение двигателем
+смешиваются в реальном времени. Это художественный звук, собранный из нескольких
+источников. Марки и модели в названиях записей указаны самими авторами.
 
-## Версия 2.1
+Изменения для каждого источника включают выбор фрагментов, обработку спектра,
+изменение высоты и скорости, сведение, регулировку громкости и создание петель.
+Использованы опубликованные на Freesound версии HQ MP3. В игру входят только
+обработанные фрагменты. Благодарим авторов за возможность использовать записи.
 
-Студия VOREN создала девять эффектов в Audio/Tarmac с помощью программного синтеза. Исходный генератор входит в проект Unity под именем Tools/tarmac_foley.py. Звуки мотора стилизованы под рядную шестёрку.
+«Big Block V8 Rev.mp3» — Henaway
+https://freesound.org/people/Henaway/sounds/127980/
+CC0 · https://creativecommons.org/publicdomain/zero/1.0/
 
-- six_idle, six_load и manifold передают работу двигателя и впуска.
-- tire_scuff и running передают скольжение и качение шин по асфальту.
-- road_mist, passing_air и canopy_rain передают брызги, встречный воздух и дождь.
-- barrier озвучивает касания металлического ограждения.
+«WRX - Exhaust sounds» — ulose2piranha
+https://freesound.org/people/ulose2piranha/sounds/273334/
+CC0 · https://creativecommons.org/publicdomain/zero/1.0/
 
-Часть коротких звуков и сигналы интерфейса взяты из прежнего набора. Ниже сохранены авторы и условия лицензий, включая записи, которые были заменены в игре.
+«AUDIO M4 WAV.wav» — Andreabarata
+https://freesound.org/people/Andreabarata/sounds/335345/
+CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+
+«Ford GT Engine.wav» — goochiano
+https://freesound.org/people/goochiano/sounds/399159/
+CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+
+«BMWM3_02.wav» — ikbenraar
+https://freesound.org/people/ikbenraar/sounds/415275/
+BY4 · https://creativecommons.org/licenses/by/4.0/
+
+«BMWM3_01.wav» — ikbenraar
+https://freesound.org/people/ikbenraar/sounds/415276/
+BY4 · https://creativecommons.org/licenses/by/4.0/
+
+«Starting of Ford V8 5 Liter engine» — noiseloop
+https://freesound.org/people/noiseloop/sounds/455925/
+BY3 · https://creativecommons.org/licenses/by/3.0/
+
+«Acceleration sounds of Ford V8 5 Liter engine» — noiseloop
+https://freesound.org/people/noiseloop/sounds/455926/
+BY3 · https://creativecommons.org/licenses/by/3.0/
+
+«Honda Engine Start and Rev.wav» — thepodcastdoctor
+https://freesound.org/people/thepodcastdoctor/sounds/487553/
+CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+
+«FR- Car engine, start, revs lots, exhaust.wav» — Dan_AudioFile
+https://freesound.org/people/Dan_AudioFile/sounds/592413/
+BY4 · https://creativecommons.org/licenses/by/4.0/
+
+«Muscle Car Revving» — FlaxGod
+https://freesound.org/people/FlaxGod/sounds/653226/
+CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+
+«Sports Car Accelerating/Speeding Up Fast - Exhaust» — EvanBoyerman
+https://freesound.org/people/EvanBoyerman/sounds/754775/
+BY4 · https://creativecommons.org/licenses/by/4.0/
+
+«Sports Car Idling - Exhaust» — EvanBoyerman
+https://freesound.org/people/EvanBoyerman/sounds/754777/
+BY4 · https://creativecommons.org/licenses/by/4.0/
+
+«Car Revving (Engine and Exhaust Mix)» — EvanBoyerman
+https://freesound.org/people/EvanBoyerman/sounds/755999/
+BY4 · https://creativecommons.org/licenses/by/4.0/
+
+«Toyota Altezza Lexus IS200 1G-FE Cold Start, idling, accelerate, turn off» — qopsinonstudios
+https://freesound.org/people/qopsinonstudios/sounds/768643/
+BY4 · https://creativecommons.org/licenses/by/4.0/
+
+## Остальные эффекты
+
+Студия VOREN создала шум впуска, трение и качение шин, стук ограждения,
+капли дождя, брызги и встречный поток воздуха в Audio/Tarmac.
+Звуки мотора из ранних сборок заменены записями, указанными выше.
+Дальше приведены авторы остальных звуков, включая лицензии прежних версий.
 
 ## Исходные записи Freesound из набора Winter Drift
 
