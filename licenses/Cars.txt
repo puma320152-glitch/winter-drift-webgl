@@ -1,10 +1,10 @@
-NIGHT DRIFT · VOREN studio · 3.2
+NIGHT DRIFT · VOREN studio · 3.3
 Автомобили и технические ориентиры
 
 Игра создана независимо. Названия производителей и моделей служат для
 идентификации машин. Их использование не означает одобрения производителями.
 Кузова, оптика и приборы построены для этой игры. Салон использует общую
-основу. В нашей F30 руль слева, в пяти японских машинах справа.
+основу. В обеих BMW руль слева, в семи японских машинах справа.
 Графика, шины, работа трансмиссий, реакции
 подвески и силовые характеристики в игре — художественная и игровая интерпретация.
 Результаты разгона и манёвров в игре к реальным дорогам неприменимы.
@@ -28,3 +28,14 @@ https://www.nissan-global.com/EN/HERITAGE_COLLECTION/284_fairlady_z_version_st.h
 Toyota Sprinter Trueno AE86
 https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60009032/index.html
 https://www.toyota.co.jp/jpn/company/history/75years/vehicle_lineage/car/id60009026B/news/60009026B.pdf#page=13
+
+BMW M3 Coupé E46
+https://www.bmwgroup-classic.com/en/models/bmw-classics/product-description-page.ad-843-1.bmw-m3-coupe-e46.html
+https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-m3-e46-portraet.html
+
+Nissan Skyline 25GT Turbo ER34 · 4 двери
+https://www.nissan-global.com/EN/HERITAGE_COLLECTION/492_skyline_25gt_turbo.html
+Для пика момента в игре принято 35 кгс·м, то есть около 343 Н·м.
+
+Honda S2000 AP1 · 1999
+https://www.honda.co.jp/factbook/auto/s2000/199904/050.html
