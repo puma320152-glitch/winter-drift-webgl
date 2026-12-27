@@ -144,15 +144,15 @@
   }
   canvas.addEventListener('webglcontextlost',()=>fail('Браузер остановил графику. Закрой другие вкладки и перезапусти игру.'));
   const cfg={
-    dataUrl:"Build/6add3ee47d00a68a23649294657c7cdb.data.unityweb",
+    dataUrl:"Build/64d4befda9187abadba8eda14971a1d6.data.unityweb",
     frameworkUrl:"Build/74bc2346141d4bac1fec6f4c5c47afcf.framework.js.unityweb",
-    codeUrl:"Build/952b955946f7082026a47aad5eb8fbd1.wasm.unityweb",
+    codeUrl:"Build/a386370c808490ccee157028e5ecc7ea.wasm.unityweb",
     streamingAssetsUrl:"StreamingAssets",
     // The build names contain their content hashes. Keep the player, code and
     // data in Unity's cache. Do not pin mutable HTML or atlas files.
     cacheControl:url=>/\/Build\/[a-f0-9]{32}\.(?:data|framework\.js|wasm)\.unityweb(?:[?#]|$)/i.test('/'+url)
         ? 'immutable' : (/\.bundle(?:[?#]|$)/i.test(url)?'must-revalidate':'no-store'),
-    companyName:"VOREN studio",productName:"Night Drift",productVersion:"3.3.0",
+    companyName:"VOREN studio",productName:"Night Drift",productVersion:"3.4.0",
     devicePixelRatio:Math.min(window.devicePixelRatio||1,pad.touch?1.55:1.3,
       Math.sqrt((pad.touch?1120000:2260000)/Math.max(1,innerWidth*innerHeight))),
     showBanner:(msg,type)=>{if(type==='error')fail('Не удалось запустить игру. Обнови страницу.',msg);else console.warn(msg)}
@@ -163,7 +163,7 @@
     hint.textContent=x<.82?'Загружаем трассу':'Прогреваем двигатель';
     $('vertical').textContent=hint.textContent+'  ·  '+pct+'%';
   }
-  const script=document.createElement('script');script.src="Build/231ac1abf43b04572a3e1b0930880c6d.loader.js?v=20261227c";
+  const script=document.createElement('script');script.src="Build/759c7b13f703ae22c7046870a98b97e0.loader.js?v=nd340";
   script.onerror=()=>{restoreAlert();fail('Загрузка прервалась. Проверь интернет.')};
   const NativeAudio=window.AudioContext||window.webkitAudioContext, webAudio=!!NativeAudio;
   // WebKit ports on Windows without Web Audio can stop presenting after a
