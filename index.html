@@ -19,7 +19,7 @@
     html,body,main{position:fixed;inset:0;width:100%;height:100%;height:100dvh;overflow:hidden;margin:0;background:#060c12;color:#f2f6fa;font:600 15px/1.4 system-ui,-apple-system,Arial,sans-serif;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
     canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
     #safe{position:absolute;inset:0;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-    #intro{position:fixed;inset:0;display:flex;align-items:center;background:linear-gradient(0deg,#030b16ca,transparent 22%),linear-gradient(90deg,#040c16ef 0%,#051220ba 27%,#0c162309 57%,#02091421),url(japan.jpg?v=nd380) center 55%/cover;transition:opacity .42s}
+    #intro{position:fixed;inset:0;display:flex;align-items:center;background:linear-gradient(0deg,#030b16ca,transparent 22%),linear-gradient(90deg,#040c16ef 0%,#051220ba 27%,#0c162309 57%,#02091421),url(japan.jpg?v=nd390) center 55%/cover;transition:opacity .42s}
     #intro.gone{pointer-events:none;opacity:0}
     section{margin-left:calc(max(6vw,env(safe-area-inset-left)) + 12px);max-width:min(37vw,460px)}
     .brand{letter-spacing:.4em;font-size:clamp(10px,1.5vw,20px);display:flex;align-items:center;gap:.8em}
@@ -33,7 +33,7 @@
     .byline{position:absolute;inset:auto max(5vw,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) auto;font:500 11px/1.6 system-ui;text-shadow:0 1px 5px #000;color:#c9d8e7}
     a{color:inherit;text-underline-offset:3px}
     #retry{padding:.82em 1.5em;border:none;border-radius:6px;background:#ff943b;font:inherit;color:#11181e;margin-top:14px}
-    #rotate{display:none;position:fixed;inset:0;text-align:center;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(#060e1a9d,#060e1aec),url(japan.jpg?v=nd380) 75% 50%/cover}
+    #rotate{display:none;position:fixed;inset:0;text-align:center;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(#060e1a9d,#060e1aec),url(japan.jpg?v=nd390) 75% 50%/cover}
     #rotate svg{color:#79e2ec;width:min(36vw,150px);margin-bottom:32px}
     #rotate b{font-size:24px}
     .browse{display:flex;gap:12px;align-items:center;margin-top:24px}
@@ -59,9 +59,9 @@
     <p id="progress"><span id="hint">Запускаем игру</span><b id="percent">0%</b></p>
     <button id="retry" hidden>Попробовать ещё раз</button>
   </section>
-  <aside class="byline"><a href="garage.html?v=nd380">Автопарк</a>　·　<a href="atlas.html">Карта трасс</a>　·　<a href="sources.html">© OpenStreetMap contributors и Copernicus DEM</a></aside>
+  <aside class="byline"><a href="garage.html?v=nd390">Автопарк</a>　·　<a href="atlas.html">Карта трасс</a>　·　<a href="sources.html">© OpenStreetMap contributors и Copernicus DEM</a></aside>
 </div>
-<div id="rotate"><svg viewBox="0 0 132 112" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><rect x="20" y="46" width="102" height="57" rx="8"/><path d="M106 68v13M86 30C74 6 34 1 15 29m0-16v17h18"/></svg><b>Поверни телефон</b><span id="vertical">Держи его горизонтально, как руль</span><nav class="browse"><a href="garage.html?v=nd380">Автопарк</a><a href="atlas.html">Карта трасс</a></nav></div>
+<div id="rotate"><svg viewBox="0 0 132 112" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><rect x="20" y="46" width="102" height="57" rx="8"/><path d="M106 68v13M86 30C74 6 34 1 15 29m0-16v17h18"/></svg><b>Поверни телефон</b><span id="vertical">Держи его горизонтально, как руль</span><nav class="browse"><a href="garage.html?v=nd390">Автопарк</a><a href="atlas.html">Карта трасс</a></nav></div>
 <script>
 (function(){
   'use strict';
@@ -152,16 +152,16 @@
   }
   canvas.addEventListener('webglcontextlost',()=>fail('Браузер остановил графику. Закрой другие вкладки и перезапусти игру.'));
   const cfg={
-    dataUrl:"Build/c9edef96d4f7f14f461c5c723b8ce8ad.data.unityweb",
+    dataUrl:"Build/58524268049d4c994f7250f85e4d31d5.data.unityweb",
     frameworkUrl:"Build/74bc2346141d4bac1fec6f4c5c47afcf.framework.js.unityweb",
-    codeUrl:"Build/ff51c980b0e9577a19c37a47c2e3e4c3.wasm.unityweb",
+    codeUrl:"Build/0b0da68af089d460c15b1dfe5cc13c33.wasm.unityweb",
     streamingAssetsUrl:"StreamingAssets",
     autoSyncPersistentDataPath:true,
     // The build names contain their content hashes. Keep the player, code and
     // data in Unity's cache. Do not pin mutable HTML or atlas files.
     cacheControl:url=>/\/Build\/[a-f0-9]{32}\.(?:data|framework\.js|wasm)\.unityweb(?:[?#]|$)/i.test('/'+url)
         ? 'immutable' : (/\.bundle(?:[?#]|$)/i.test(url)?'must-revalidate':'no-store'),
-    companyName:"VOREN studio",productName:"Night Drift",productVersion:"3.8.0",
+    companyName:"VOREN studio",productName:"Night Drift",productVersion:"3.9.0",
     devicePixelRatio:Math.min(window.devicePixelRatio||1,pad.touch?1.55:1.3,
       Math.sqrt((pad.touch?1120000:2260000)/Math.max(1,innerWidth*innerHeight))),
     showBanner:(msg,type)=>{if(type==='error')fail('Не удалось запустить игру. Обнови страницу.',msg);else console.warn(msg)}
@@ -172,7 +172,7 @@
     hint.textContent=x<.82?'Загружаем игру':'Прогреваем двигатель';
     $('vertical').textContent=hint.textContent+'  ·  '+pct+'%';
   }
-  const script=document.createElement('script');script.src="Build/db15d873ac49997ae1914af488e7c147.loader.js?v=nd380";
+  const script=document.createElement('script');script.src="Build/35659622981fd8192bfde0227565a486.loader.js?v=nd390";
   script.onerror=()=>{restoreAlert();fail('Загрузка прервалась. Проверь интернет.')};
   const NativeAudio=window.AudioContext||window.webkitAudioContext, webAudio=!!NativeAudio;
   // WebKit ports on Windows without Web Audio can stop presenting after a

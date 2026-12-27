@@ -168,7 +168,7 @@ function show(update=true){
   const route=new URLSearchParams(plan)
   if(!route.has('route'))route.set('route','xharuna')
   route.set('view',camera|| (angle==='inside'?'0':'1'))
-  route.set('v','nd380')
+  route.set('v','nd390')
   const target='./?car='+c.id+'&'+route
   by('play').href=by('drive').href=target
   by('tune').href=target+'&tune=1'
