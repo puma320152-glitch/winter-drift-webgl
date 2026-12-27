@@ -10,7 +10,7 @@
   <link rel="icon" href="mark.svg">
   <link rel="apple-touch-icon" href="touch.png">
   <title>Night Drift · VOREN</title>
-  <meta name="description" content="BMW F30 и ночные дороги Японии. Спуски и подъёмы, три режима, пять камер. Выбери погоду и пройди трассу с руля или с дрона.">
+  <meta name="description" content="Шесть заднеприводных машин и горные дороги ночной Японии. BMW F30, Silvia, RX-7, Supra, 350Z и AE86. Выбери погоду и пройди трассу с руля или с дрона.">
   <link rel="help" href="sources.html">
   <link rel="alternate" href="atlas.html" title="Карта трасс">
   <style>
@@ -144,11 +144,11 @@
   }
   canvas.addEventListener('webglcontextlost',()=>fail('Браузер остановил графику. Закрой другие вкладки и перезапусти игру.'));
   const cfg={
-    dataUrl:"Build/467b64e63d4f37be34ce6fe906838554.data.unityweb",
+    dataUrl:"Build/2c8b5aba79e6708f90b542ac54f1f0bd.data.unityweb",
     frameworkUrl:"Build/97666306162a458577421bbb1fca5f22.framework.js.unityweb",
-    codeUrl:"Build/82f5f3164fce1da2733e19056d0ec673.wasm.unityweb",
+    codeUrl:"Build/5ef10bc6a3fc866c3aa1ab125f764a99.wasm.unityweb",
     streamingAssetsUrl:"StreamingAssets",
-    companyName:"VOREN studio",productName:"Night Drift",productVersion:"2.8.0",
+    companyName:"VOREN studio",productName:"Night Drift",productVersion:"3.0.0",
     devicePixelRatio:Math.min(window.devicePixelRatio||1,pad.touch?1.55:1.3,
       Math.sqrt((pad.touch?1120000:2260000)/Math.max(1,innerWidth*innerHeight))),
     showBanner:(msg,type)=>{if(type==='error')fail('Не удалось запустить игру. Обнови страницу.',msg);else console.warn(msg)}
@@ -159,7 +159,7 @@
     hint.textContent=x<.82?'Загружаем трассу':'Прогреваем двигатель';
     $('vertical').textContent=hint.textContent+'  ·  '+pct+'%';
   }
-  const script=document.createElement('script');script.src="Build/33a94548595383e3ff4f6864627c9a2d.loader.js?v=20261227a";
+  const script=document.createElement('script');script.src="Build/81b398fea800edf93476428a81aa1d58.loader.js?v=20261227a";
   script.onerror=()=>{restoreAlert();fail('Загрузка прервалась. Проверь интернет.')};
   const NativeAudio=window.AudioContext||window.webkitAudioContext, webAudio=!!NativeAudio;
   // WebKit ports on Windows without Web Audio can stop presenting after a
