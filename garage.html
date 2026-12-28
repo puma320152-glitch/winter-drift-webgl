@@ -54,7 +54,7 @@ h1{margin:clamp(14px,1.6vw,26px) 0 0;transform:skewX(-9deg);width:fit-content;li
 .unit span{font:clamp(11px,1vw,16px)/1.4 Russo;color:#adbdcf}.unit strong{color:var(--paper);font-weight:400}
 .unit[aria-current=true]{box-shadow:inset 0 0 0 2px var(--sky);background:radial-gradient(ellipse at center 120%,#2b5664,#142534)}
 .unit[aria-current=true] span{color:var(--sky)}
-footer{display:flex;justify-content:space-between;gap:17px;align-items:center;padding-top:28px;padding-bottom:max(24px,env(safe-area-inset-bottom));font:12px/1.6 system-ui;color:#8599af}footer a{text-decoration:underline;text-underline-offset:3px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:17px;align-items:center;padding-top:28px;padding-bottom:max(24px,env(safe-area-inset-bottom));font:12px/1.6 system-ui;color:#8599af}footer a{text-decoration:underline;text-underline-offset:3px}
 @media(hover:hover){.switch button:hover,.arrows button:hover,.unit:hover{background-color:#1b2c3c;color:white}.unit img{transition:transform .22s}.unit:hover img{transform:translateY(-3px)}header a:hover{color:white}}
 @media(min-width:1500px){main,header,footer{padding-inline:58px}}
 @media(max-width:1060px){.hero{grid-template-columns:36% 61%}.switch button{padding-inline:12px}.chip{font-size:13px}.cta{padding:0 9px;gap:6px;min-height:43px}.name{font-size:17px}#hint{font-size:14px}.sub{font-size:12px}.val{font-size:18px}.metric{font-size:11px}#list{grid-template-columns:repeat(4,minmax(0,1fr))}.unit span{font-size:14px}}
@@ -123,7 +123,7 @@ footer{display:flex;justify-content:space-between;gap:17px;align-items:center;pa
 </div>
 <noscript>Чтобы посмотреть машины, включи JavaScript.</noscript>
 </main>
-<footer><span>Night Drift　·　VOREN studio　·　Кадры из игры</span><a href="sources.html">Данные, материалы и авторы</a></footer>
+<footer><span>Night Drift　·　VOREN studio　·　Кадры из игры</span><a href="learn.html?v=nd420" id="school" class="link">Школа дрифта　·　Шпилька 47</a><a href="sources.html">Данные, материалы и авторы</a></footer>
 <script>
 'use strict'
 const cars=[{"id":"v41r","brand":"VOREN","number":"41R","year":2018,"engine":"3.0 · I6T","grade":"SPORTBACK","power":326,"torque":450,"mass":1540,"rpm":6800,"wb":2810,"seat":"слева","shape":"Спортбек","hint":"Длинная база помогает удержать дугу. На выходе прибавляй газ ровно, без рывка."},{"id":"k22s","brand":"KIRUNE","number":"22S","year":2003,"engine":"2.0 · I4T","grade":"TURBO","power":250,"torque":275,"mass":1240,"rpm":7400,"wb":2525,"seat":"справа","shape":"Турбокупе","hint":"Мотору нужно время на наддув. Начинай добавлять газ чуть раньше, чем распрямишь руль."},{"id":"s17x","brand":"SAYREN","number":"17X","year":2006,"engine":"1.3 · Ротор","grade":"ROTARY","power":280,"torque":314,"mass":1280,"rpm":8000,"wb":2425,"seat":"справа","shape":"Роторное купе","hint":"Быстро меняет направление. На связке поворотов поймай машину коротким движением руля."},{"id":"v62t","brand":"VOREN","number":"62T","year":2001,"engine":"3.0 · I6TT","grade":"TWIN","power":280,"torque":431,"mass":1490,"rpm":7000,"wb":2550,"seat":"справа","shape":"Гран-турер","hint":"Две турбины дают тягу уже в середине диапазона. Раскрывай газ по мере выхода из поворота."},{"id":"k35n","brand":"KIRUNE","number":"35N","year":2008,"engine":"3.5 · V6","grade":"NIGHT","power":280,"torque":363,"mass":1450,"rpm":6650,"wb":2650,"seat":"справа","shape":"Спорткупе","hint":"Атмосферный V6 сразу откликается на газ. Удерживай угол небольшими движениями педали."},{"id":"k16l","brand":"KIRUNE","number":"16L","year":1987,"engine":"1.6 · I4","grade":"LIGHT","power":130,"torque":149,"mass":940,"rpm":7650,"wb":2400,"seat":"справа","shape":"Хэтчбек","hint":"Самая лёгкая в гараже. Сохраняй скорость на входе и используй перенос веса для начала заноса."},{"id":"v32s","brand":"VOREN","number":"32S","year":2005,"engine":"3.2 · I6","grade":"SPRINT","power":343,"torque":365,"mass":1495,"rpm":8050,"wb":2731,"seat":"слева","shape":"Купе","hint":"Рядная шестёрка любит обороты. На подъёме держи стрелку выше 5 000 и переключайся до поворота."},{"id":"s45t","brand":"SAYREN","number":"45T","year":2002,"engine":"2.5 · I6T","grade":"SPORT TOUR","power":280,"torque":343,"mass":1450,"rpm":7100,"wb":2665,"seat":"справа","shape":"Спорт-универсал","hint":"На длинной дуге держи ровную тягу. Перед перекладкой оставь место для движения кормы."},{"id":"s20r","brand":"SAYREN","number":"20R","year":2007,"engine":"2.0 · I4","grade":"TARGA","power":250,"torque":218,"mass":1240,"rpm":9000,"wb":2400,"seat":"справа","shape":"Тарга","hint":"Высокооборотный мотор и короткая база. Работай на пониженной передаче и мягко возвращай руль."},{"id":"k24b","brand":"KIRUNE","number":"24B","year":2023,"engine":"2.4 · H4","grade":"BOXER","power":235,"torque":250,"mass":1270,"rpm":7500,"wb":2575,"seat":"справа","shape":"Купе","hint":"Оппозитный мотор и низкий центр тяжести. Попробуй коротко отпустить газ перед входом в вираж."},{"id":"v64x","brand":"VOREN","number":"64X","year":2020,"engine":"3.0 · I6TT","grade":"CLUB GT","power":431,"torque":550,"mass":1497,"rpm":7600,"wb":2812,"seat":"слева","shape":"Гран-турер","hint":"Мотор тянет с низких оборотов. Чтобы увеличить угол заноса, хватит короткого нажатия на газ."},{"id":"s50v","brand":"SAYREN","number":"50V","year":2021,"engine":"5.0 · V8","grade":"ENDURO","power":450,"torque":529,"mass":1743,"rpm":7500,"wb":2720,"seat":"слева","shape":"Фастбек","hint":"Мощный V8 и тяжёлый кузов. Начинай перекладку заранее и следи за пробуксовкой на выходе."}]
@@ -168,12 +168,13 @@ function show(update=true){
   const route=new URLSearchParams(plan)
   if(!route.has('route'))route.set('route','xharuna')
   route.set('view',camera|| (angle==='inside'?'0':'1'))
-  route.set('v','nd410')
+  route.set('v','nd420')
   const target='./?car='+c.id+'&'+route
   by('play').href=by('drive').href=target
   by('tune').href=target+'&tune=1'
   if(/^[0-9]{1,6}$/.test(query.get('at')||''))route.set('at',query.get('at'))
   by('map').href='atlas.html?car='+c.id+'&'+route
+  by('school').href='learn.html?v=nd420&car='+c.id+'&weather='+(route.get('weather')||'dry')
   for(const b of by('list').children)b.setAttribute('aria-current',String(b.dataset.id===c.id))
   for(const b of by('angles').children)b.setAttribute('aria-pressed',String(b.dataset.key===angle))
   for(const b of by('brands').children)b.setAttribute('aria-pressed',String(b.dataset.key===group))
