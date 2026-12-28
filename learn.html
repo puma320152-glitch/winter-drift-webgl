@@ -135,7 +135,7 @@ a{color:var(--sky);text-decoration:none}a:hover{text-decoration:underline}
 </head>
 <body>
 <main>
-<header><div class="brand">NIGHT <em>DRIFT</em></div><div class="strap">Горная школа &nbsp; / &nbsp; <span class="tag">Харуна</span></div><a id="driveCar" href="./?v=nd500">В меню игры <span aria-hidden="true">↗</span></a></header>
+<header><div class="brand">NIGHT <em>DRIFT</em></div><div class="strap">Горная школа &nbsp; / &nbsp; <span class="tag">Харуна</span></div><a id="driveCar" href="./?v=nd510">В меню игры <span aria-hidden="true">↗</span></a></header>
 <div class="heading">
  <div><h1>Шпилька <span>47</span></h1><p class="desc">Харуна &nbsp; · &nbsp; Дрифт &nbsp; · &nbsp; Автомат</p></div>
  <div id="stack"><label id="choice"><span class="sr">Автомобиль</span><select id="driver" aria-label="Автомобиль"></select></label>
@@ -196,7 +196,7 @@ a{color:var(--sky);text-decoration:none}a:hover{text-decoration:underline}
 </details>
 <div class="notes"><p><b>За руль.</b> С главного экрана открой «Быстрый заезд» (E). Выбери Харуну в прямом направлении. Открой «Виражи» клавишей B и включи показ (E). Затем нажми «За руль» и «По шагам» (T). На телефоне поворачивай левым пальцем, правым веди с газа на ручник и обратно. Для половины газа сдвинь палец вверх по педали.</p>
 <p><b>Повтор.</b> Здесь записано 36 проездов с шагом 0,02 с. Пунктир показывает путь центра машины, зелёная стрелка указывает направление движения. Метки засчитываются по углам бамперов. Нажми на график или перемести ползунок. Переключи машину на любой метке и сравни её скорость и угол в том же манёвре.</p></div>
-<footer id="trackInfo"><span>Night Drift　/　VOREN　·　5.0</span><span>Дороги © OpenStreetMap contributors　·　Copernicus DEM　·　<a href="sources.html">Источники и лицензии</a></span></footer>
+<footer id="trackInfo"><span>Night Drift　/　VOREN　·　5.1</span><span>Дороги © OpenStreetMap contributors　·　Copernicus DEM　·　<a href="sources.html">Источники и лицензии</a></span></footer>
 <span id="speech" class="sr" aria-live="polite"></span>
 </main>
 <script>
@@ -422,7 +422,7 @@ function choose(i,initial=false){
  events=[0,run.findIndex(r=>r[8]),run.findIndex(r=>r[11]===1),run.findIndex(r=>r[12]===.5),run.findIndex(r=>r[11]===2),run.findIndex(r=>r[11]===3),out+1];
  jumping.slice().sort((a,b)=>events[jumping.indexOf(a)]-events[jumping.indexOf(b)]).forEach(b=>b.parentNode.append(b));
  if(isWeb){
-  const link=new URLSearchParams({car:spec.id,weather:names[i],route:'xharuna',view:'0',v:'nd500'});
+  const link=new URLSearchParams({car:spec.id,weather:names[i],route:'xharuna',view:'0',v:'nd510'});
   $('driveCar').href='./?'+link;
   if(location.protocol==='https:'||location.protocol==='http:'){
    const url=new URL(location.href);url.searchParams.set('car',spec.id);url.searchParams.set('weather',names[i]);history.replaceState(null,'',url)

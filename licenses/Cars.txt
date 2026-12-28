@@ -1,7 +1,9 @@
-NIGHT DRIFT · VOREN studio · 5.0
+NIGHT DRIFT · VOREN studio · 5.1
 Машины для горных дорог
 
-Три вымышленные марки и двенадцать автомобилей с задним приводом.
+Три вымышленные марки, двенадцать заднеприводных шасси и два кузова на каждом.
+Первым открывается новый кузов. Для возврата к серийному выбери «Кузов»
+в гараже. Для каждой машины запоминается последний выбор.
 Салон, кузова, знаки на руле и решётках, приборы и оптика сделаны для этой игры.
 Данные о размерах и динамике описывают игровую модель.
 У каждой машины есть свои настройки и отдельные рекорды. В главном меню
@@ -9,22 +11,22 @@ NIGHT DRIFT · VOREN studio · 5.0
 Ссылки ниже откроют меню с выбранной машиной. Обзор трассы запускается отдельно.
 
 VOREN
-  41R      SPORTBACK   ·  3.0  I6 T    ·  ?route=xharuna&car=v41r
-  22S      PROTOTYPE   ·  2.0  I4 T    ·  ?route=xharuna&car=k22s
-  CONCEPT  2003        ·  1.3  ROTOR   ·  ?route=xharuna&car=s17x
-  62T      TWIN        ·  3.0  I6 TT   ·  ?route=xharuna&car=v62t
-  32S      TOURING     ·  3.2  I6      ·  ?route=xharuna&car=v32s
-  64X      CLUB GT     ·  3.0  I6 TT   ·  ?route=xharuna&car=v64x
+  41R      TOURING     ·  3.0  I6 T    ·  ?route=xharuna&car=v41r
+  22S      22 RS       ·  2.0  I4 T    ·  ?route=xharuna&car=k22s
+  CONCEPT  2003 REI    ·  1.3  ROTOR   ·  ?route=xharuna&car=s17x
+  62T      MIDNIGHT    ·  3.0  I6 TT   ·  ?route=xharuna&car=v62t
+  32S      CLASSIC     ·  3.2  I6      ·  ?route=xharuna&car=v32s
+  64X      GRID        ·  3.0  I6 TT   ·  ?route=xharuna&car=v64x
 
 KIRUNE
-  35N      NIGHT       ·  3.5  V6      ·  ?route=xharuna&car=k35n
-  16L      LIGHT       ·  1.6  I4      ·  ?route=xharuna&car=k16l
-  24B      HATCH       ·  2.4  H4      ·  ?route=xharuna&car=k24b
+  35N      APEX        ·  3.5  V6      ·  ?route=xharuna&car=k35n
+  16L      87 R        ·  1.6  I4      ·  ?route=xharuna&car=k16l
+  24B      RALLY       ·  2.4  H4      ·  ?route=xharuna&car=k24b
 
 SAYREN
-  45T      GROUP S     ·  2.5  I6 T    ·  ?route=xharuna&car=s45t
-  20R      ROADSTER    ·  2.0  I4      ·  ?route=xharuna&car=s20r
-  50V      GRANDE      ·  5.0  V8      ·  ?route=xharuna&car=s50v
+  45T      KAZUMA      ·  2.5  I6 T    ·  ?route=xharuna&car=s45t
+  20R      VENUS       ·  2.0  I4      ·  ?route=xharuna&car=s20r
+  50V      BISON       ·  5.0  V8      ·  ?route=xharuna&car=s50v
 
 Открой studio/ для трёхмерного просмотра. В нём используются экспортированные
 из Night Drift кузова и отдельное студийное освещение. Игровая камера и
