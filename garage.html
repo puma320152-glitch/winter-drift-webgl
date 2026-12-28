@@ -94,6 +94,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:17px;align-
 #focus .bar button:focus-visible{outline:2px solid var(--sky)}#focus .bar svg{width:21px;height:21px}#angleName{font-family:Russo,sans-serif;font-size:clamp(12px,2.5vw,19px);text-align:center;min-width:0;width:min(50%,430px)}
 body:has(#focus[open]){overflow:hidden}
 @media(max-width:485px){#focus .bar{gap:7px}#angleName{flex:1}}
+#studioLink{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;font:400 12px/1.14 Russo,sans-serif;min-height:36px;padding:6px 11px;letter-spacing:.01em;text-decoration:none;color:var(--sky);border:1px solid #77cbd96b;border-radius:7px;white-space:nowrap}
+#studioLink:hover,#studioLink:focus-visible{background:var(--sky);color:#07151f;border-color:var(--sky)}
+#number.long{font-size:clamp(37px,4.1vw,71px)}
+@media(max-width:1140px){.eyebrow{gap:7px;letter-spacing:.055em}#studioLink{font-size:11px;padding-inline:8px}}
+@media(max-width:870px){#number.long{font-size:clamp(24px,3.8vw,36px)}#studioLink{font-size:10px;min-height:32px}.eyebrow::before{width:17px}}
+@media(max-width:675px){#number.long{font-size:clamp(20px,5.5vw,29px)}#studioLink{min-height:35px} .eyebrow{gap:6px}}
+@media(max-width:730px) and (orientation:landscape){.eyebrow::before{display:none}.eyebrow{font-size:9px;gap:4px}#studioLink{font-size:9px;padding:3px 6px;min-height:31px}.unit span{font-size:10px}}
 </style>
 </head>
 <body>
@@ -109,7 +116,7 @@ body:has(#focus[open]){overflow:hidden}
 <main>
 <div class="hero" id="hero">
  <div class="heading">
-  <div class="eyebrow">Автопарк <span id="sequence">01</span><b>/</b> 12</div>
+  <div class="eyebrow">Автопарк <span id="sequence">01</span><b>/</b> 12<a href="./studio/?v=nd500#v41r" id="studioLink" aria-label="Покрутить в 3D">Смотреть в 3D</a></div>
   <h1 aria-live="polite"><span class="name" id="brand">VOREN</span> <span class="number" id="number">41R</span> <span class="chip" id="grade">SPORTBACK</span></h1>
   <p class="sub"><span id="spec"></span>　·　<span id="seat"></span></p>
  </div>
@@ -144,10 +151,10 @@ body:has(#focus[open]){overflow:hidden}
 <button id="angleClose" aria-label="Закрыть">×</button></div></dialog>
 <noscript>Чтобы посмотреть машины, включи JavaScript.</noscript>
 </main>
-<footer><span>Night Drift　·　VOREN studio　·　Кадры из игры</span><a href="learn.html?v=nd440" id="school" class="link">Школа дрифта　·　Шпилька 47</a><a href="sources.html">Данные, материалы и авторы</a></footer>
+<footer><span>Night Drift　·　VOREN studio　·　Кадры из игры</span><a href="learn.html?v=nd500" id="school" class="link">Школа дрифта　·　Шпилька 47</a><a href="sources.html">Данные, материалы и авторы</a></footer>
 <script>
 'use strict'
-const cars=[{"id":"v41r","brand":"VOREN","number":"41R","year":2018,"engine":"3.0 · I6T","grade":"SPORTBACK","power":326,"torque":450,"mass":1540,"rpm":6800,"wb":2810,"seat":"слева","shape":"Спортбек","hint":"Длинная база помогает удержать дугу. На выходе прибавляй газ ровно, без рывка."},{"id":"k22s","brand":"KIRUNE","number":"22S","year":2003,"engine":"2.0 · I4T","grade":"TURBO","power":250,"torque":275,"mass":1240,"rpm":7400,"wb":2525,"seat":"справа","shape":"Турбокупе","hint":"Мотору нужно время на наддув. Начинай добавлять газ чуть раньше, чем распрямишь руль."},{"id":"s17x","brand":"SAYREN","number":"17X","year":2006,"engine":"1.3 · Ротор","grade":"ROTARY","power":280,"torque":314,"mass":1280,"rpm":8000,"wb":2425,"seat":"справа","shape":"Роторное купе","hint":"Быстро меняет направление. На связке поворотов поймай машину коротким движением руля."},{"id":"v62t","brand":"VOREN","number":"62T","year":2001,"engine":"3.0 · I6TT","grade":"TWIN","power":280,"torque":431,"mass":1490,"rpm":7000,"wb":2550,"seat":"справа","shape":"Гран-турер","hint":"Две турбины дают тягу уже в середине диапазона. Раскрывай газ по мере выхода из поворота."},{"id":"k35n","brand":"KIRUNE","number":"35N","year":2008,"engine":"3.5 · V6","grade":"NIGHT","power":280,"torque":363,"mass":1450,"rpm":6650,"wb":2650,"seat":"справа","shape":"Спорткупе","hint":"Атмосферный V6 сразу откликается на газ. Удерживай угол небольшими движениями педали."},{"id":"k16l","brand":"KIRUNE","number":"16L","year":1987,"engine":"1.6 · I4","grade":"LIGHT","power":130,"torque":149,"mass":940,"rpm":7650,"wb":2400,"seat":"справа","shape":"Хэтчбек","hint":"Самая лёгкая в гараже. Сохраняй скорость на входе и используй перенос веса для начала заноса."},{"id":"v32s","brand":"VOREN","number":"32S","year":2005,"engine":"3.2 · I6","grade":"SPRINT","power":343,"torque":365,"mass":1495,"rpm":8050,"wb":2731,"seat":"слева","shape":"Купе","hint":"Рядная шестёрка любит обороты. На подъёме держи стрелку выше 5 000 и переключайся до поворота."},{"id":"s45t","brand":"SAYREN","number":"45T","year":2002,"engine":"2.5 · I6T","grade":"SPORT TOUR","power":280,"torque":343,"mass":1450,"rpm":7100,"wb":2665,"seat":"справа","shape":"Спорт-универсал","hint":"На длинной дуге держи ровную тягу. Перед перекладкой оставь место для движения кормы."},{"id":"s20r","brand":"SAYREN","number":"20R","year":2007,"engine":"2.0 · I4","grade":"TARGA","power":250,"torque":218,"mass":1240,"rpm":9000,"wb":2400,"seat":"справа","shape":"Тарга","hint":"Высокооборотный мотор и короткая база. Работай на пониженной передаче и мягко возвращай руль."},{"id":"k24b","brand":"KIRUNE","number":"24B","year":2023,"engine":"2.4 · H4","grade":"BOXER","power":235,"torque":250,"mass":1270,"rpm":7500,"wb":2575,"seat":"справа","shape":"Купе","hint":"Оппозитный мотор и низкий центр тяжести. Попробуй коротко отпустить газ перед входом в вираж."},{"id":"v64x","brand":"VOREN","number":"64X","year":2020,"engine":"3.0 · I6TT","grade":"CLUB GT","power":431,"torque":550,"mass":1497,"rpm":7600,"wb":2812,"seat":"слева","shape":"Гран-турер","hint":"Мотор тянет с низких оборотов. Чтобы увеличить угол заноса, хватит короткого нажатия на газ."},{"id":"s50v","brand":"SAYREN","number":"50V","year":2021,"engine":"5.0 · V8","grade":"ENDURO","power":450,"torque":529,"mass":1743,"rpm":7500,"wb":2720,"seat":"слева","shape":"Фастбек","hint":"Мощный V8 и тяжёлый кузов. Начинай перекладку заранее и следи за пробуксовкой на выходе."}]
+const cars=[{"id":"v41r","brand":"VOREN","number":"41R","year":2018,"engine":"3.0 · I6T","grade":"SPORTBACK","power":326,"torque":450,"mass":1540,"rpm":6800,"wb":2810,"seat":"слева","shape":"Лифтбек","hint":"Длинная база помогает удержать дугу. На выходе прибавляй газ ровно, без рывка.","length":4660,"width":1840,"height":1410,"description":"3.0  I6 T"},{"id":"k22s","brand":"VOREN","number":"22S","year":2003,"engine":"2.0 · I4T","grade":"PROTOTYPE","power":250,"torque":275,"mass":1240,"rpm":7400,"wb":2525,"seat":"справа","shape":"Турбокупе","hint":"Мотору нужно время на наддув. Начинай добавлять газ чуть раньше, чем распрямишь руль.","length":4355,"width":1740,"height":1262,"description":"2.0  I4 T"},{"id":"s17x","brand":"VOREN","number":"CONCEPT","year":2003,"engine":"1.3 · Ротор","grade":"2003","power":280,"torque":314,"mass":1280,"rpm":8000,"wb":2425,"seat":"справа","shape":"Роторное купе","hint":"Быстро меняет направление. На связке поворотов поймай машину коротким движением руля.","length":4230,"width":1820,"height":1245,"description":"1.3  ROTOR"},{"id":"v62t","brand":"VOREN","number":"62T","year":2001,"engine":"3.0 · I6TT","grade":"TWIN","power":280,"torque":431,"mass":1490,"rpm":7000,"wb":2550,"seat":"справа","shape":"Гран-туризмо","hint":"Две турбины дают тягу уже в середине диапазона. Раскрывай газ по мере выхода из поворота.","length":4440,"width":1840,"height":1290,"description":"3.0  I6 TT"},{"id":"k35n","brand":"KIRUNE","number":"35N","year":2008,"engine":"3.5 · V6","grade":"NIGHT","power":280,"torque":363,"mass":1450,"rpm":6650,"wb":2650,"seat":"справа","shape":"Фастбэк","hint":"Атмосферный V6 сразу откликается на газ. Удерживай угол небольшими движениями педали.","length":4285,"width":1850,"height":1315,"description":"3.5  V6"},{"id":"k16l","brand":"KIRUNE","number":"16L","year":1987,"engine":"1.6 · I4","grade":"LIGHT","power":130,"torque":149,"mass":940,"rpm":7650,"wb":2400,"seat":"справа","shape":"Лифтбек","hint":"Самая лёгкая в гараже. Сохраняй скорость на входе и используй перенос веса для начала заноса.","length":3890,"width":1660,"height":1283,"description":"1.6  I4"},{"id":"v32s","brand":"VOREN","number":"32S","year":2005,"engine":"3.2 · I6","grade":"TOURING","power":343,"torque":365,"mass":1495,"rpm":8050,"wb":2731,"seat":"слева","shape":"Универсал","hint":"Рядная шестёрка любит обороты. На подъёме держи стрелку выше 5 000 и переключайся до поворота.","length":4410,"width":1810,"height":1452,"description":"3.2  I6"},{"id":"s45t","brand":"SAYREN","number":"45T","year":2002,"engine":"2.5 · I6T","grade":"GROUP S","power":280,"torque":343,"mass":1450,"rpm":7100,"wb":2665,"seat":"справа","shape":"Купе","hint":"На длинной дуге держи ровную тягу. Перед перекладкой оставь место для движения кормы.","length":4580,"width":1840,"height":1325,"description":"2.5  I6 T"},{"id":"s20r","brand":"SAYREN","number":"20R","year":2007,"engine":"2.0 · I4","grade":"ROADSTER","power":250,"torque":218,"mass":1240,"rpm":9000,"wb":2400,"seat":"справа","shape":"Родстер","hint":"Высокооборотный мотор и короткая база. Работай на пониженной передаче и мягко возвращай руль.","length":4060,"width":1770,"height":1265,"description":"2.0  I4"},{"id":"k24b","brand":"KIRUNE","number":"24B","year":2023,"engine":"2.4 · H4","grade":"HATCH","power":235,"torque":250,"mass":1270,"rpm":7500,"wb":2575,"seat":"справа","shape":"Хот-хэтч","hint":"Оппозитный мотор и низкий центр тяжести. Попробуй коротко отпустить газ перед входом в вираж.","length":4210,"width":1810,"height":1391,"description":"2.4  H4"},{"id":"v64x","brand":"VOREN","number":"64X","year":2020,"engine":"3.0 · I6TT","grade":"CLUB GT","power":431,"torque":550,"mass":1497,"rpm":7600,"wb":2812,"seat":"слева","shape":"Спорткупе","hint":"Мотор тянет с низких оборотов. Чтобы увеличить угол заноса, хватит короткого нажатия на газ.","length":4720,"width":1910,"height":1216,"description":"3.0  I6 TT"},{"id":"s50v","brand":"SAYREN","number":"50V","year":2021,"engine":"5.0 · V8","grade":"GRANDE","power":450,"torque":529,"mass":1743,"rpm":7500,"wb":2720,"seat":"слева","shape":"Седан","hint":"Мощный V8 и тяжёлый кузов. Начинай перекладку заранее и следи за пробуксовкой на выходе.","length":4850,"width":1950,"height":1428,"description":"5.0  V8"}]
 const by=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search)
 const validAngle=['front','side','back','high','inside']
@@ -175,6 +182,7 @@ function show(update=true){
   put('sequence',String(ix+1).padStart(2,'0'))
   put('brand',c.brand)
   put('number',c.number)
+  by('number').classList.toggle('long',c.number.length>4)
   put('grade',c.grade)
   put('spec',c.year+'   ·   '+c.engine.replace('.',',').replace(' · ',' л  ·  '))
   put('seat','Руль '+c.seat)
@@ -184,19 +192,21 @@ function show(update=true){
   put('hint',c.hint)
   by('car').alt=title+'. '+alt[angle]+'.'
   photo.setAttribute('aria-busy','true')
-  img.src='cars/'+c.id+'-'+angle+'.webp?v=nd440'
+  img.src='cars/'+c.id+'-'+angle+'.webp?v=nd500'
   if(img.complete)loaded()
   if(by('focus').open)showBig()
   const route=new URLSearchParams(plan)
   if(!route.has('route'))route.set('route','xharuna')
   route.set('view',camera|| (angle==='inside'?'0':'1'))
-  route.set('v','nd440')
+  route.set('v','nd500')
   const target='./?car='+c.id+'&'+route
   by('play').href=by('drive').href=target
   by('tune').href=target+'&tune=1'
+  by('studioLink').href='./studio/?'+route+'#'+c.id
+  by('studioLink').setAttribute('aria-label',title+' в 3D')
   if(/^[0-9]{1,6}$/.test(query.get('at')||''))route.set('at',query.get('at'))
   by('map').href='atlas.html?car='+c.id+'&'+route
-  by('school').href='learn.html?v=nd440&car='+c.id+'&weather='+(route.get('weather')||'dry')
+  by('school').href='learn.html?v=nd500&car='+c.id+'&weather='+(route.get('weather')||'dry')
   for(const b of by('list').children)b.setAttribute('aria-current',String(b.dataset.id===c.id))
   for(const b of by('angles').children)b.setAttribute('aria-pressed',String(b.dataset.key===angle))
   for(const b of by('brands').children)b.setAttribute('aria-pressed',String(b.dataset.key===group))
@@ -215,7 +225,7 @@ function tiles(){
   for(const c of set){
     const button=document.createElement('button'),img=document.createElement('img')
     img.alt=''
-    img.src='cars/'+c.id+'-tile.webp?v=nd440'
+    img.src='cars/'+c.id+'-tile.webp?v=nd500'
     button.className='unit'
     button.dataset.id=c.id
     let label=document.createElement('span'),strong=document.createElement('strong')
