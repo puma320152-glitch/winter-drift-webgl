@@ -116,7 +116,7 @@ body:has(#focus[open]){overflow:hidden}
 <main>
 <div class="hero" id="hero">
  <div class="heading">
-  <div class="eyebrow">Автопарк <span id="sequence">01</span><b>/</b> 14<a href="./studio/?v=nd520#k28z" id="studioLink" aria-label="Покрутить в 3D">Смотреть в 3D</a></div>
+  <div class="eyebrow">Автопарк <span id="sequence">01</span><b>/</b> 14<a href="./studio/?v=nd530#k28z" id="studioLink" aria-label="Покрутить в 3D">Смотреть в 3D</a></div>
   <h1 aria-live="polite"><span class="name" id="brand">KIRUNE</span> <span class="number" id="number">28Z</span> <span class="chip" id="grade">SUZUME</span></h1>
   <p class="sub"><span id="spec"></span>　·　<span id="seat"></span></p>
  </div>
@@ -151,7 +151,7 @@ body:has(#focus[open]){overflow:hidden}
 <button id="angleClose" aria-label="Закрыть">×</button></div></dialog>
 <noscript>Чтобы посмотреть машины, включи JavaScript.</noscript>
 </main>
-<footer><span>Night Drift　·　VOREN studio　·　Кадры из игры</span><a href="learn.html?v=nd520" id="school" class="link">Школа дрифта　·　Шпилька 47</a><a href="sources.html">Данные, материалы и авторы</a></footer>
+<footer><span>Night Drift　·　VOREN studio　·　Кадры из игры</span><a href="learn.html?v=nd530" id="school" class="link">Школа дрифта　·　Шпилька 47</a><a href="sources.html">Данные, материалы и авторы</a></footer>
 <script>
 'use strict'
 const cars=[{"id":"k28z","brand":"KIRUNE","number":"28Z","year":1973,"engine":"2.8 · I6","grade":"SUZUME","power":188,"torque":238,"mass":1095,"rpm":7000,"wb":2360,"seat":"справа","shape":"Фастбэк","hint":"Короткая база и ровная тяга. В начале заноса плавно добавь газ.","length":4215,"width":1750,"height":1250,"description":"2.8  I6","body":"k28z"},{"id":"v20m","brand":"VOREN","number":"20M","year":1992,"engine":"2.0 · I4T","grade":"KIRI","power":269,"torque":322,"mass":1260,"rpm":7450,"wb":2450,"seat":"справа","shape":"Среднемоторное купе","hint":"Мотор за спиной. Лови угол коротким движением руля и не бросай газ.","length":4170,"width":1800,"height":1210,"description":"2.0  I4 T","body":"v20m"},{"id":"s30y","brand":"SAYREN","number":"30Y","year":1999,"engine":"3.0 · I6T","grade":"KASUMI","power":345,"torque":471,"mass":1495,"rpm":7100,"wb":2730,"seat":"справа","shape":"Турбоседан","hint":"Турбина набирает давление с задержкой. Подай газ заранее и держи длинную дугу.","length":4750,"width":1820,"height":1372,"description":"3.0  I6 T","body":"s30y"},{"id":"k22s","brand":"VOREN","number":"22S","year":2003,"engine":"2.0 · I4T","grade":"22 RS","power":250,"torque":275,"mass":1240,"rpm":7400,"wb":2525,"seat":"справа","shape":"Турбокупе","hint":"Мотору нужно время на наддув. Начинай добавлять газ чуть раньше, чем распрямишь руль.","length":4355,"width":1740,"height":1262,"description":"2.0  I4 T","body":"k22s-rs"},{"id":"s17x","brand":"VOREN","number":"CONCEPT","year":2003,"engine":"1.3 · Ротор","grade":"2003 REI","power":280,"torque":314,"mass":1280,"rpm":8000,"wb":2425,"seat":"справа","shape":"Роторное купе","hint":"Быстро меняет направление. На связке поворотов поймай машину коротким движением руля.","length":4230,"width":1820,"height":1245,"description":"1.3  ROTOR","body":"s17x-rei"},{"id":"v62t","brand":"VOREN","number":"62T","year":2001,"engine":"3.0 · I6TT","grade":"MIDNIGHT","power":280,"torque":431,"mass":1490,"rpm":7000,"wb":2550,"seat":"справа","shape":"Гран-туризмо","hint":"Две турбины дают тягу уже в середине диапазона. Раскрывай газ по мере выхода из поворота.","length":4440,"width":1840,"height":1290,"description":"3.0  I6 TT","body":"v62t-m"},{"id":"k35n","brand":"KIRUNE","number":"35N","year":2008,"engine":"3.5 · V6","grade":"APEX","power":280,"torque":363,"mass":1450,"rpm":6650,"wb":2650,"seat":"справа","shape":"Спорткупе","hint":"Атмосферный V6 сразу откликается на газ. Удерживай угол небольшими движениями педали.","length":4285,"width":1850,"height":1315,"description":"3.5  V6","body":"k35n-a"},{"id":"k16l","brand":"KIRUNE","number":"16L","year":1987,"engine":"1.6 · I4","grade":"87 R","power":130,"torque":149,"mass":940,"rpm":7650,"wb":2400,"seat":"справа","shape":"Горный хэтчбек","hint":"Самая лёгкая в гараже. Сохраняй скорость на входе и используй перенос веса для начала заноса.","length":3890,"width":1660,"height":1283,"description":"1.6  I4","body":"k16l-r"},{"id":"v32s","brand":"VOREN","number":"32S","year":2005,"engine":"3.2 · I6","grade":"CLASSIC","power":343,"torque":365,"mass":1495,"rpm":8050,"wb":2731,"seat":"слева","shape":"Хардтоп","hint":"Рядная шестёрка любит обороты. На подъёме держи стрелку выше 5 000 и переключайся до поворота.","length":4410,"width":1810,"height":1452,"description":"3.2  I6","body":"v32s-c"},{"id":"s45t","brand":"SAYREN","number":"45T","year":2002,"engine":"2.5 · I6T","grade":"KAZUMA","power":280,"torque":343,"mass":1450,"rpm":7100,"wb":2665,"seat":"справа","shape":"Купе","hint":"На длинной дуге держи ровную тягу. Перед перекладкой оставь место для движения кормы.","length":4580,"width":1840,"height":1325,"description":"2.5  I6 T","body":"s45t-k"},{"id":"s20r","brand":"SAYREN","number":"20R","year":2007,"engine":"2.0 · I4","grade":"VENUS","power":250,"torque":218,"mass":1240,"rpm":9000,"wb":2400,"seat":"справа","shape":"Баркетта","hint":"Высокооборотный мотор и короткая база. Работай на пониженной передаче и мягко возвращай руль.","length":4060,"width":1770,"height":1265,"description":"2.0  I4","body":"s20r-v"},{"id":"k24b","brand":"KIRUNE","number":"24B","year":2023,"engine":"2.4 · H4","grade":"RALLY","power":235,"torque":250,"mass":1270,"rpm":7500,"wb":2575,"seat":"справа","shape":"Ралли-купе","hint":"Оппозитный мотор и низкий центр тяжести. Попробуй коротко отпустить газ перед входом в вираж.","length":4210,"width":1810,"height":1391,"description":"2.4  H4","body":"k24b-r"},{"id":"v64x","brand":"VOREN","number":"64X","year":2020,"engine":"3.0 · I6TT","grade":"GRID","power":431,"torque":550,"mass":1497,"rpm":7600,"wb":2812,"seat":"слева","shape":"Кольцевое купе","hint":"Мотор тянет с низких оборотов. Чтобы увеличить угол заноса, хватит короткого нажатия на газ.","length":4720,"width":1910,"height":1216,"description":"3.0  I6 TT","body":"v64x-g"},{"id":"s50v","brand":"SAYREN","number":"50V","year":2021,"engine":"5.0 · V8","grade":"BISON","power":450,"torque":529,"mass":1743,"rpm":7500,"wb":2720,"seat":"слева","shape":"Фастбэк","hint":"Мощный V8 и тяжёлый кузов. Начинай перекладку заранее и следи за пробуксовкой на выходе.","length":4850,"width":1950,"height":1428,"description":"5.0  V8","body":"s50v-b"}]
@@ -192,13 +192,13 @@ function show(update=true){
   put('hint',c.hint)
   by('car').alt=title+'. '+alt[angle]+'.'
   photo.setAttribute('aria-busy','true')
-  img.src='cars/'+c.id+'-'+angle+'.webp?v=nd520'
+  img.src='cars/'+c.id+'-'+angle+'.webp?v=nd530'
   if(img.complete)loaded()
   if(by('focus').open)showBig()
   const route=new URLSearchParams(plan)
   if(!route.has('route'))route.set('route','xharuna')
   route.set('view',camera|| (angle==='inside'?'0':'1'))
-  route.set('v','nd520')
+  route.set('v','nd530')
   if(c.body.includes('-'))route.set('kit','1')
   const target='./?car='+c.id+'&'+route
   by('play').href=by('drive').href=target
@@ -207,7 +207,7 @@ function show(update=true){
   by('studioLink').setAttribute('aria-label',title+' в 3D')
   if(/^[0-9]{1,6}$/.test(query.get('at')||''))route.set('at',query.get('at'))
   by('map').href='atlas.html?car='+c.id+'&'+route
-  by('school').href='learn.html?v=nd520&car='+c.id+'&weather='+(route.get('weather')||'dry')
+  by('school').href='learn.html?v=nd530&car='+c.id+'&weather='+(route.get('weather')||'dry')
   for(const b of by('list').children)b.setAttribute('aria-current',String(b.dataset.id===c.id))
   for(const b of by('angles').children)b.setAttribute('aria-pressed',String(b.dataset.key===angle))
   for(const b of by('brands').children)b.setAttribute('aria-pressed',String(b.dataset.key===group))
@@ -226,7 +226,7 @@ function tiles(){
   for(const c of set){
     const button=document.createElement('button'),img=document.createElement('img')
     img.alt=''
-    img.src='cars/'+c.id+'-tile.webp?v=nd520'
+    img.src='cars/'+c.id+'-tile.webp?v=nd530'
     button.className='unit'
     button.dataset.id=c.id
     let label=document.createElement('span'),strong=document.createElement('strong')

@@ -10,7 +10,9 @@
   <link rel="icon" href="mark.svg">
   <link rel="apple-touch-icon" href="touch.png">
   <title>Night Drift · VOREN</title>
-  <meta name="description" content="Ночные перевалы Японии за рулём VOREN, KIRUNE и SAYREN. Открытый мир, история «Номер 17», парный дрифт и двенадцать заднеприводных машин.">
+  <meta name="description" content="Ночные перевалы Японии за рулём VOREN, KIRUNE и SAYREN. Открытый мир, история «Номер 17», парный дрифт и 14 заднеприводных машин.">
+  <link rel="preload" as="image" href="quay.jpg?v=nd530" media="(min-aspect-ratio:8/5), (orientation:portrait)">
+  <link rel="preload" as="image" href="quay-pad.jpg?v=nd530" media="(max-aspect-ratio:8/5) and (orientation:landscape)">
   <link rel="help" href="sources.html">
   <link rel="alternate" href="atlas.html" title="Карта трасс">
   <style>
@@ -19,26 +21,34 @@
     html,body,main{position:fixed;inset:0;width:100%;height:100%;height:100dvh;overflow:hidden;margin:0;background:#060c12;color:#f2f6fa;font:600 15px/1.4 system-ui,-apple-system,Arial,sans-serif;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
     canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
     #safe{position:absolute;inset:0;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-    #intro{position:fixed;inset:0;display:flex;align-items:center;background:linear-gradient(0deg,#030b16ca,transparent 22%),linear-gradient(90deg,#040c16ef 0%,#051220ba 27%,#0c162309 57%,#02091421),url(japan.jpg?v=nd520) center 55%/cover;transition:opacity .42s}
-    #intro.gone{pointer-events:none;opacity:0}
-    section{margin-left:calc(max(6vw,env(safe-area-inset-left)) + 12px);max-width:min(37vw,460px)}
-    .brand{letter-spacing:.4em;font-size:clamp(10px,1.5vw,20px);display:flex;align-items:center;gap:.8em}
-    .logo{width:2em;height:1.2em;transform:skew(-24deg);background:linear-gradient(90deg,white 24%,transparent 24% 38%,white 38% 62%,transparent 62% 76%,#ff943b 76%)}
-    h1{margin:.47em 0 .52em;letter-spacing:-.035em;transform:skewX(-10deg);transform-origin:left bottom;font:400 clamp(42px,min(8.4vw,15.9vh),118px)/.85 NightDisplay,Arial,sans-serif}
-    h1 span{display:block;color:#79e2ec}h1 span:after{content:"";display:inline-block;width:.072em;height:.70em;margin-left:.075em;box-shadow:.114em 0 #ff9e4e;background:#daf7ff}
-    .meter{width:100%;height:4px;background:#c4e9f33b;border-radius:3px;overflow:hidden}
-    #meter{width:100%;height:100%;transform:scaleX(.02);transform-origin:left;background:#ff943b;transition:transform .28s}
-    p{color:#cbd9e5;margin:.96em 0 0;font-size:clamp(12px,1.4vw,17px)}
-    #progress{display:flex;gap:12px;justify-content:space-between;font-variant-numeric:tabular-nums}#percent{color:#fff}
-    .byline{position:absolute;inset:auto max(5vw,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) auto;font:500 11px/1.6 system-ui;text-shadow:0 1px 5px #000;color:#c9d8e7}
-    a{color:inherit;text-underline-offset:3px}
-    #retry{padding:.82em 1.5em;border:none;border-radius:6px;background:#ff943b;font:inherit;color:#11181e;margin-top:14px}
-    #rotate{display:none;position:fixed;inset:0;text-align:center;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(#060e1a9d,#060e1aec),url(japan.jpg?v=nd520) 75% 50%/cover}
-    #rotate svg{color:#79e2ec;width:min(36vw,150px);margin-bottom:32px}
+    #intro{position:fixed;inset:0;display:flex;align-items:center;background:linear-gradient(0deg,#030712f0,transparent 28%),linear-gradient(90deg,#030711fc 0%,#030815d6 17%,#040a17af 29%,#06101a2e 44%,transparent 62%),url(quay.jpg?v=nd530) 95% 52%/cover no-repeat;transition:opacity .42s}
+    #intro.gone{pointer-events:none;opacity:0;visibility:hidden;transition:opacity .42s,visibility 0s .43s}
+    section{margin-left:max(6.4vw,calc(env(safe-area-inset-left) + 12px));width:clamp(185px,min(30vw,55vh),510px);padding-bottom:3.5vh;color:#f8f6ec}
+    .brand{letter-spacing:.32em;font:400 clamp(11px,min(1.57vw,2.7vh),22px)/1.2 NightDisplay,Arial,sans-serif;display:flex;align-items:center;gap:.58em}
+    .brand span{font:600 .72em/1.2 system-ui,sans-serif;color:#b3c3d6;letter-spacing:.08em;padding-left:.6em;border-left:1px solid #eff7ff45}
+    .logo{margin-left:.23em;width:1.68em;height:1.12em;transform:skew(-24deg);background:linear-gradient(90deg,#f8f6ec 23%,transparent 23% 38%,#f8f6ec 38% 61%,transparent 61% 77%,#ff482e 77%)}
+    h1{margin:clamp(12px,2.25vh,31px) 0 5vh}
+    h1 svg{display:block;width:100%;height:auto}
+    .meter{width:97%;height:max(4px,.66vh);background:#bad1e33d;transform:skew(-15deg);position:relative}
+    #meter{width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#ff3a25 0%,#ff5535 94%,#ffefe0);box-shadow:0 3px 18px #ff492b55}
+    .meter:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(4% - 1px),#071426b3 calc(4% - 1px),#071426 4%)}
+    p{color:#cfdae4;margin:.82em 0 0;font-size:clamp(12px,1.12vw,18px)}
+    #progress{display:flex;align-items:baseline;gap:8px;justify-content:space-between;width:97%;font-weight:500;font-variant-numeric:tabular-nums}
+    #percent{color:#f8f6ec;font:400 1.09em/1 NightDisplay,Arial,sans-serif}
+    .byline{position:absolute;inset:auto max(5vw,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) auto;font:500 clamp(11px,.94vw,15px)/1.6 system-ui;text-shadow:0 1px 5px #000;color:#cedbe8}
+    a{color:inherit;text-underline-offset:4px;text-decoration-color:#baced780}
+    a:focus-visible,button:focus-visible{outline:2px solid #ff5137;outline-offset:3px}
+    a:hover{color:white;text-decoration-color:#ff563d}
+    #retry{padding:.82em 1.5em;border:none;clip-path:polygon(3% 0,100% 0,97% 100%,0 100%);background:#ff5437;font:inherit;color:#11181e;margin-top:14px;cursor:pointer}
+    @media (max-aspect-ratio:8/5) and (orientation:landscape){#intro{background-image:linear-gradient(0deg,#030712f0,transparent 28%),linear-gradient(90deg,#030711f5 0%,#030815cf 17%,#040a1799 29%,#06101a1e 44%,transparent 62%),url(quay-pad.jpg?v=nd530);background-position:90% 52%}section{margin-left:max(4.5vw,calc(env(safe-area-inset-left) + 12px))}}
+    @media(min-aspect-ratio:23/9){#intro{background-position:85% 62%}}
+    @media(orientation:portrait){section{width:68vw}#intro{background-position:78% 52%;box-shadow:inset 0 0 0 100vmax #0209127a}}
+    #rotate{display:none;position:fixed;inset:0;text-align:center;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(#060e1a9d,#060e1aec),url(quay.jpg?v=nd530) 64% 50%/cover}
+    #rotate svg{color:#ff5c43;width:min(36vw,150px);margin-bottom:32px}
     #rotate b{font-size:24px}
     .browse{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center;margin-top:21px;max-width:100%}
     .browse a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 11px;border:1px solid #8fbedc75;border-radius:8px;text-decoration:none;background:#0a1a2cca;font-size:14px}
-    .browse a:first-child{background:#84e3eb;color:#081522;border-color:transparent}
+    .browse a:first-child{background:#ff6649;color:#081522;border-color:transparent}
     @media(max-width:400px){.browse a{font-size:13px;padding-inline:8px}.browse{column-gap:6px}}
     .byline a{padding-block:9px}
     @media(max-height:480px){.byline{font-size:10.5px;bottom:max(10px,env(safe-area-inset-bottom))}}
@@ -52,19 +62,19 @@
 </style>
 </head>
 <body>
-<main id="unity-container"><canvas id="unity-canvas" tabindex="0" aria-label="Night Drift. Главное меню. Enter — Номер 17, W — открытый мир, E — быстрый заезд, F — машины, G — тюнинг."></canvas></main>
+<main id="unity-container"><canvas id="unity-canvas" tabindex="0" aria-label="Night Drift. Главное меню. Enter — Номер 17, W — открытый мир, E — быстрый заезд, F — машины, G — тюнинг. Стрелки влево и вправо — смена машины."></canvas></main>
 <div id="safe"></div>
 <div id="intro">
   <section>
-    <div class="brand"><i class="logo"></i>VOREN</div>
-    <h1>NIGHT<span>DRIFT</span></h1>
+    <div class="brand"><i class="logo"></i>VOREN<span lang="ja">ナイトドリフト</span></div>
+    <h1><svg role="img" aria-label="Night Drift" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 396 161" width="396" height="161"><path fill="#f8f6ec" fill-rule="evenodd" d="M19 78L35.87 2L59.87 2L76.21 41L84.87 2L106.87 2L90 78L67 78L49.88 38L41 78ZM112.87 2L135.87 2L119 78L96 78ZM154.87 2L213.87 2L209.65 21L164.65 21L159.77 25L152.88 56L155.22 59L178.22 59L180.44 49L167.44 49L170.99 33L206.99 33L197 78L136 78L127.44 67L138.99 15ZM219.87 2L242.87 2L236.88 29L259.88 29L265.87 2L288.87 2L272 78L249 78L255.44 49L232.44 49L226 78L203 78ZM294.87 2L364.87 2L360.43 22L336.43 22L324 78L301 78L313.43 22L290.43 22ZM18.87 83L76.87 83L86.21 95L74.66 147L60 159L2 159ZM37.65 102L57.65 102L60.77 106L54.11 136L49.22 140L29.22 140ZM94.87 83L154.87 83L163.43 94L156.99 123L143.55 134L140.55 134L153 159L126 159L115.33 135L106.33 135L101 159L78 159ZM113.88 101L135.88 101L138.21 104L135.99 114L132.32 117L110.32 117ZM173.87 83L196.87 83L180 159L157 159ZM202.87 83L264.87 83L260.43 103L221.43 103L218.99 114L249.99 114L245.77 133L214.77 133L209 159L186 159ZM270.87 83L340.87 83L336.43 103L312.43 103L300 159L277 159L289.43 103L266.43 103Z"/><path fill="#ff482d" d="M329 159l17-76h12l-17 76zm17 0 17-76h12l-17 76zm17 0 17-76h12l-17 76z"/></svg></h1>
     <div class="meter"><div id="meter"></div></div>
-    <p id="progress"><span id="hint">Запускаем игру</span><b id="percent">0%</b></p>
+    <p id="progress"><span id="hint">Выезжаем в порт</span><b id="percent">0%</b></p>
     <button id="retry" hidden>Попробовать ещё раз</button>
   </section>
-  <aside class="byline"><a href="./studio/?v=nd520#all">Машины в 3D</a>　·　<a href="learn.html?v=nd520">Шпилька 47</a>　·　<a href="garage.html?v=nd520">Автопарк</a>　·　<a href="atlas.html">Карта трасс</a>　·　<a href="sources.html">© OpenStreetMap contributors и Copernicus DEM</a></aside>
+  <aside class="byline"><a href="./studio/?v=nd530#all">Машины в 3D</a>　·　<a href="learn.html?v=nd530">Шпилька 47</a>　·　<a href="garage.html?v=nd530">Автопарк</a>　·　<a href="atlas.html">Карта трасс</a>　·　<a href="sources.html">© OpenStreetMap contributors и Copernicus DEM</a></aside>
 </div>
-<div id="rotate"><svg viewBox="0 0 132 112" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><rect x="20" y="46" width="102" height="57" rx="8"/><path d="M106 68v13M86 30C74 6 34 1 15 29m0-16v17h18"/></svg><b>Поверни телефон</b><span id="vertical">Держи его горизонтально, как руль</span><nav class="browse"><a href="./studio/?v=nd520#all">Машины в 3D</a><a href="garage.html?v=nd520">Автопарк</a><a href="atlas.html">Карта трасс</a><a href="learn.html?v=nd520">Шпилька 47</a></nav></div>
+<div id="rotate"><svg viewBox="0 0 132 112" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><rect x="20" y="46" width="102" height="57" rx="8"/><path d="M106 68v13M86 30C74 6 34 1 15 29m0-16v17h18"/></svg><b>Поверни телефон</b><span id="vertical">Держи его горизонтально, как руль</span><nav class="browse"><a href="./studio/?v=nd530#all">Машины в 3D</a><a href="garage.html?v=nd530">Автопарк</a><a href="atlas.html">Карта трасс</a><a href="learn.html?v=nd530">Шпилька 47</a></nav></div>
 <script>
 (function(){
   'use strict';
@@ -155,27 +165,27 @@
   }
   canvas.addEventListener('webglcontextlost',()=>fail('Браузер остановил графику. Закрой другие вкладки и перезапусти игру.'));
   const cfg={
-    dataUrl:"Build/35cce37a041aa3d9e92326e02858fd5a.data.unityweb",
+    dataUrl:"Build/e0ae190e40bb8007e3ee730fcaace7cb.data.unityweb",
     frameworkUrl:"Build/74bc2346141d4bac1fec6f4c5c47afcf.framework.js.unityweb",
-    codeUrl:"Build/14b8958b84029fa532ccaa5a11bdc50d.wasm.unityweb",
+    codeUrl:"Build/4178f319aa4076c229caa2df9200e728.wasm.unityweb",
     streamingAssetsUrl:"StreamingAssets",
     autoSyncPersistentDataPath:true,
     // The build names contain their content hashes. Keep the player, code and
     // data in Unity's cache. Do not pin mutable HTML or atlas files.
     cacheControl:url=>/\/Build\/[a-f0-9]{32}\.(?:data|framework\.js|wasm)\.unityweb(?:[?#]|$)/i.test('/'+url)
         ? 'immutable' : (/\.bundle(?:[?#]|$)/i.test(url)?'must-revalidate':'no-store'),
-    companyName:"VOREN studio",productName:"Night Drift",productVersion:"5.2.0",
+    companyName:"VOREN studio",productName:"Night Drift",productVersion:"5.3.0",
     devicePixelRatio:Math.min(window.devicePixelRatio||1,pad.touch?1.55:1.3,
       Math.sqrt((pad.touch?1120000:2260000)/Math.max(1,innerWidth*innerHeight))),
     showBanner:(msg,type)=>{if(type==='error')fail('Не удалось запустить игру. Обнови страницу.',msg);else console.warn(msg)}
   };
   function progress(x){
     const pct=Math.round(x*96);
-    $('meter').style.transform='scaleX('+Math.max(.01,pct/100)+')';$('percent').textContent=pct+'%';
+    $('meter').style.transform='scaleX('+(pct/100)+')';$('percent').textContent=pct+'%';
     hint.textContent=x<.82?'Загружаем игру':'Прогреваем двигатель';
     $('vertical').textContent=hint.textContent+'  ·  '+pct+'%';
   }
-  const script=document.createElement('script');script.src="Build/5ce147ace06d70440c63e610c3205c8b.loader.js?v=nd520";
+  const script=document.createElement('script');script.src="Build/cf0d4a7810f5da86bff3eb3a97006863.loader.js?v=nd530";
   script.onerror=()=>{restoreAlert();fail('Загрузка прервалась. Проверь интернет.')};
   const NativeAudio=window.AudioContext||window.webkitAudioContext, webAudio=!!NativeAudio;
   // WebKit ports on Windows without Web Audio can stop presenting after a
