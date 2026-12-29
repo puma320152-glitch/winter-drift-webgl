@@ -35,7 +35,7 @@ footer{border-top:1px solid var(--r);margin-top:18px;padding:14px 0;align-items:
 @media(max-width:900px){.head{display:block}.head p{margin-top:10px;max-width:unset}body{padding:15px 3vw}.box{grid-template-columns:1fr 1.2fr}.plot{padding:15px}.stat strong{font-size:21px}.stat{font-size:14px}.map{min-height:370px}header small{display:none}nav{grid-template-columns:1.1fr 1fr;gap:10px}.mast{left:12px;top:10px}.mast>div{font-size:17px}}
 @media(max-width:690px){.box{display:flex;flex-direction:column}.map{min-height:292px}.plot{border:0;border-top:1px solid var(--r);padding:4px 13px 10px}.stat{padding:7px 0}.stat strong{font-size:20px}.stat small{font-size:11px}.head{padding:16px 0 13px}.head p,#hint{font-size:14px}#hint b{display:block;padding:2px 0}#hint,footer{display:block}.read{margin:10px 0 2px}#beta{height:128px}h2{font-size:16px}select{font-size:14px;padding:6px}nav{padding-bottom:12px}.controls{order:1;gap:10px;padding:8px 10px}.plot{order:2}#play{min-width:95px;font-size:14px}.time{font-size:13px;min-width:auto}.legend{left:12px;font-size:11px}.logo{font-size:17px}header a{font-size:13px}}
 </style>
-<header><div class="logo">NIGHT <i>DRIFT</i></div><small>VOREN &nbsp; / &nbsp; 5.3.2</small><a id="open" href="#">Открыть игру ↗</a></header>
+<header><div class="logo">NIGHT <i>DRIFT</i></div><small>VOREN &nbsp; / &nbsp; 5.4.0</small><a id="open" href="#">Открыть игру ↗</a></header>
 <div class="head row"><h1>Поймать или переложить</h1><p>Два заезда на одной машине. В обоих поворачиваем руль влево через 1,7 секунды после старта. В первом быстро отпускаем руль, во втором удерживаем.</p></div>
 <nav aria-label="Условия теста">
 <label><small>Машина</small><select id="car"></select></label>
@@ -65,7 +65,7 @@ for(const [id,f] of Object.entries(fleet).sort((a,b)=>a[1][0].localeCompare(b[1]
 car.value="5";
 function select(){
  const f=fleet[car.value],k=[car.value,E('speed').value,E('wet').value].join('-')+'-';
- E('model').textContent=f[0];E('open').href='https://puma320152-glitch.github.io/winter-drift-webgl/?v=nd532&car='+f[1];
+ E('model').textContent=f[0];E('open').href='https://puma320152-glitch.github.io/winter-drift-webgl/?v=nd540&car='+f[1];
  ride=[runs[k+'tap'],runs[k+E('action').value]].map(a=>[[0,0,0,0,0,0,+E('speed').value],...a]);
  draw();
 }

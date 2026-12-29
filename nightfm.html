@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090f17">
+<title>Night FM  /  Night Drift</title>
+<link rel="icon" href="mark.svg">
+<style>
+@font-face{font-family:Night;src:url(RussoOne.ttf) format("truetype");font-display:swap}
+:root{color-scheme:dark;--hot:#ff603d;--amber:#ff9169;--milk:#f7f4ee;--dim:#9eabba;--ink:#090e15;--rule:#ffffff1c;--cool:#8cd1da;font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--ink);color:var(--milk)}
+*{box-sizing:border-box} body,h1,h2,p{margin:0}body{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 30% 10%,#182437 0%,transparent 64%)}svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:24px;height:24px}button,a,input{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{background:none;border:0;padding:0}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cool);outline-offset:3px}a{text-decoration:none}
+main{max-width:1380px;margin:auto;padding:0 max(30px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(30px,env(safe-area-inset-left))}
+header,.row,.buttons,.info,.pair,.logo,.item{display:flex;align-items:center}header,.row,.buttons,.info,.item{justify-content:space-between}
+header{padding:calc(22px + env(safe-area-inset-top)) 0 22px}.logo{font:20px Night,sans-serif;gap:12px;font-style:italic;letter-spacing:.05em}.logo i{transform:skewX(-19deg);display:block;width:28px;height:18px;background:linear-gradient(90deg,#fff 25%,transparent 25% 35%,#fff 35% 60%,transparent 60% 70%,var(--hot) 70%)}
+.topbtn{gap:10px;color:var(--milk);font:13px Night,sans-serif;letter-spacing:.04em;border:1px solid #94a8bf41;border-radius:7px;padding:10px 16px}.topbtn svg{width:19px;height:19px}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(355px,1fr);background:#101822;border:1px solid var(--rule);border-radius:16px;overflow:hidden;box-shadow:0 14px 60px #0004}
+.side{padding:0 34px 28px;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;background:#0d1520;min-height:600px}.side:before,.side:after{content:"";position:absolute;inset:0;z-index:-1}.side:before{height:70%;background:var(--art,url(quay.jpg)) 66% center/cover no-repeat}.side:after{background:linear-gradient(0deg,#0d1520 31%,rgba(13,21,32,.97) 36%,rgba(12,21,32,.56) 48%,transparent 65%,#02091480 98%),linear-gradient(90deg,#0209154a,transparent 70%)}
+h1{display:flex;align-items:center;gap:9px;font:italic clamp(26px,3.7vw,56px)/1 Night,sans-serif;letter-spacing:-.035em;margin-top:33px;text-shadow:0 1px 28px #000}h1 span{color:var(--hot)}.freq{display:flex;gap:3px;align-items:center;margin-left:9px} .freq i{display:block;background:var(--hot);width:4px;height:21px;transform:skewX(-10deg) scaleY(.5)}.freq i:nth-child(2),.freq i:nth-child(4){height:39px;animation-delay:-.42s!important}.freq i:nth-child(3){height:55px;animation-delay:-.18s!important}.playing .freq i{animation:pulse .9s infinite alternate ease-in-out}.playing .freq i:nth-child(5){animation-delay:-.74s!important}@keyframes pulse{0%{transform:skewX(-10deg) scaleY(.27)}55%{transform:skewX(-10deg) scaleY(.93)}100%{transform:skewX(-10deg) scaleY(.51)}}
+.spacer{flex:1;min-height:174px}.meta{font:13px/1.3 Night,sans-serif;letter-spacing:.075em;color:var(--amber);text-transform:uppercase;gap:12px}.meta b{font-weight:400;color:var(--dim);letter-spacing:.02em}.meta b:before{content:"/";margin-right:12px}h2{font:clamp(26px,2.76vw,41px)/1.2 Night,sans-serif;font-weight:400;letter-spacing:-.03em}.info{min-height:70px;gap:10px}#save{flex-shrink:0}
+.wave{position:relative;margin-top:11px;height:53px}.wave canvas{height:100%;width:100%;display:block}.wave input{position:absolute;inset:0;opacity:.01;width:100%;height:100%;margin:0;touch-action:pan-y}.wave:focus-within{outline:2px solid var(--cool)}.time,.count,.timeCode{font:13px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.03em;font-variant-numeric:tabular-nums}.time{padding-top:6px;color:var(--dim)}#now{color:var(--milk)}#note{color:var(--amber);font:13px system-ui;text-align:center}.buttons{max-width:426px;gap:12px;width:100%;margin:17px auto 0}.icon{display:grid;place-items:center;flex-shrink:0;width:46px;height:46px;color:var(--milk);border-radius:50%}.icon[aria-pressed="true"]{color:var(--hot)}#save[aria-pressed=true] svg,.fav[aria-pressed=true] svg{fill:currentColor}#next svg,#prev svg{width:29px;height:29px;fill:currentColor;stroke-width:1}#play{width:76px;height:76px;background:var(--hot);color:#111924;box-shadow:0 6px 35px #ff532429}#play svg{width:36px;height:36px;fill:currentColor;stroke-width:0}#play:active{transform:scale(.97)}
+.queue{position:relative;display:flex;flex-direction:column;border-left:1px solid var(--rule);min-width:0;max-height:min(790px,calc(100svh - 136px));height:clamp(600px,calc(100svh - 136px),790px);min-height:600px}
+.queue>.row{padding:26px 24px 14px}.queue h2{font-size:24px}#tally{color:var(--dim);text-align:right;font-size:14px}.filters{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-bottom:1px solid var(--rule);padding:0 23px 19px;flex-shrink:0}.filters::-webkit-scrollbar{display:none}
+.filters button{color:#c7d1dc;font-size:13px;white-space:nowrap;padding:9px 13px;border:1px solid var(--rule);border-radius:22px;font-weight:600}.filters button[aria-pressed=true]{background:var(--milk);color:#121a23}.filters button svg{width:17px;height:17px}.filters button[data-group="4"]{order:-1}.filters button[data-group="5"]{color:#ff957f}.filters button[data-group="5"][aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#0b1018}
+#list{flex:1;overflow:auto;overscroll-behavior-y:contain;scrollbar-color:#374355 #101822;scrollbar-width:thin;-webkit-overflow-scrolling:touch} .item{margin:0;position:relative;gap:0;padding:0 16px 0 24px;min-height:70px;border-bottom:1px solid #ffffff0d}.item>button:first-child{display:flex;align-items:center;gap:16px;text-align:left;min-width:0;flex:1;align-self:stretch}.count{color:var(--dim);width:24px;text-align:left;flex-shrink:0}.item strong{display:block;font-weight:600;font-size:16px;letter-spacing:-.01em}.item small{display:block;margin-top:3px;color:var(--dim);font-size:13px}.item .timeCode{margin-left:auto;color:var(--dim)}.item.current{background:linear-gradient(90deg,#f75d3e29,#f75d3e08)}.item.current:before{content:"";position:absolute;width:3px;background:var(--hot);left:0;top:11px;bottom:11px}.item.current .count,.item.current strong{color:var(--amber)}.fav{width:41px;margin-left:9px;color:#81909e}.fav svg{width:18px;height:18px}
+#empty{padding:28px;text-align:center;color:var(--dim)}footer{font-size:12px;letter-spacing:.02em;color:#a0adbf;padding:14px 0 0;gap:12px}.sou{color:var(--milk)}footer a{font-weight:500}footer a:hover,.topbtn:hover{color:var(--amber)}
+@media(hover:hover){.item:hover,.topbtn:hover,.icon:hover,.filters button:hover:not([aria-pressed=true]){background-color:#ffffff0b}.item>button:hover strong{color:var(--amber)}#play:hover{background-color:#ff835b}}
+@media(max-width:1060px){main{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}.side{padding-left:23px;padding-right:23px}.queue>.row{padding-left:18px;padding-right:18px}.filters{padding-left:16px;padding-right:16px}.item{padding:0 10px 0 15px}.item>button:first-child{gap:9px}.fav{margin-left:4px}.item strong{font-size:15px}}
+@media(max-width:760px) and (orientation:portrait),(max-width:670px){main{padding:0 0 max(12px,env(safe-area-inset-bottom))}header{padding:calc(10px + env(safe-area-inset-top)) 16px 11px}.logo{font-size:15px;gap:9px}.logo i{width:23px;height:15px}.topbtn{padding:7px 10px;gap:7px;font-size:12px;min-height:39px}.layout{display:block;border:0;border-radius:0}.side{min-height:0;padding:0 19px 16px}.side:before{height:67%;background-position:66% center}.side:after{background:linear-gradient(0deg,#0d1520 34%,rgba(13,21,32,.98) 38%,transparent 67%,#0003)}h1{margin-top:20px;font-size:29px}.freq i{width:3px;max-height:31px}.spacer{min-height:clamp(110px,18svh,217px)}.info{min-height:55px}.info h2{font-size:clamp(21px,6vw,30px)}.meta{font-size:11px}.wave{height:38px;margin-top:4px}.time{font-size:12px;padding-top:3px}.buttons{margin-top:7px;max-width:355px;gap:4px}#play{width:62px;height:62px}.queue{border-left:0;border-top:1px solid var(--rule);height:max(427px,57svh);min-height:0;max-height:none}.queue>.row{padding-top:17px;padding-bottom:12px}.queue h2{font-size:19px}.filters{padding-bottom:13px}.filters button{font-size:13px;padding:9px 14px}.item{min-height:64px}footer{padding:15px 18px 0;flex-wrap:wrap}.item>button:first-child{gap:10px}.item .timeCode{font-size:12px}.fav{width:42px}}
+@media(max-height:600px) and (orientation:landscape) and (min-width:671px){header{padding:7px 0}.topbtn{padding:5px 11px}.logo{font-size:15px}.side{padding:0 19px 9px;min-height:0}.layout{border-radius:7px;grid-template-columns:1.05fr 1fr}.side h1{margin-top:12px;font-size:22px}.side:before{height:72%}.freq i{max-height:24px;width:3px}.spacer{min-height:36px}.queue{height:max(291px,calc(100svh - 62px));min-height:0;max-height:none}.queue>.row{padding:12px 13px 9px}.queue h2{font-size:17px}#tally{font-size:12px}.filters{gap:6px;padding:0 12px 11px}.filters button{padding:7px 10px}.item{min-height:54px}.buttons{margin-top:5px;gap:0}.meta{font-size:10px}.info{min-height:38px}.info h2{font-size:clamp(18px,2.48vw,24px)}.wave{height:30px;margin-top:1px}.time{padding:0;font-size:11px}#play{width:51px;height:51px}#play svg{width:27px;height:27px}#save{height:38px;width:38px}footer{font-size:11px}.count{width:19px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<main>
+<header><a class="logo" href="./?v=nd540" aria-label="Night Drift"><i></i>NIGHT DRIFT</a>
+<a class="pair topbtn" href="./?v=nd540">В ИГРУ <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></header>
+<section class="layout" aria-label="Саундтрек Night Drift">
+<div class="side">
+<h1>NIGHT<span>FM</span><span class="freq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></h1>
+<div class="spacer"></div>
+<div class="pair meta"><span id="genre"></span><b id="number"></b></div>
+<div class="info"><h2 id="title" aria-live="polite"></h2><button class="icon" id="save" aria-label="В избранное"></button></div>
+<div class="wave"><canvas id="sound" aria-hidden="true"></canvas><input id="pos" type="range" min="0" max="1000" value="0" step="1" aria-label="Позиция трека"></div>
+<div class="row time"><span id="now">0:00</span><span role="status" id="note"></span><span id="end">0:00</span></div>
+<div class="buttons">
+<button class="icon" id="mix" aria-pressed="false" aria-label="Вперемешку"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 4-2.5m5-7C15 7 16 6 18 6h3m-3-3 3 3-3 3"/></svg></button>
+<button class="icon" id="prev" aria-label="Предыдущий трек"><svg viewBox="0 0 24 24"><path d="M19 5 7 12l12 7zM5 5v14"/></svg></button>
+<button class="icon" id="play" aria-label="Слушать"></button>
+<button class="icon" id="next" aria-label="Следующий трек"><svg viewBox="0 0 24 24"><path d="M5 5l12 7-12 7zM19 5v14"/></svg></button>
+<button class="icon" id="loop" aria-pressed="false" aria-label="Повторить трек"><svg viewBox="0 0 24 24"><path d="M4 11V9q0-4 4-4h12l-3-3m3 3-3 3M20 13v2q0 4-4 4H4l3-3m-3 3 3 3m4-10 2-1v4"/></svg></button>
+</div>
+</div>
+<div class="queue">
+<div class="row"><h2>Плейлист</h2><p id="tally"></p></div>
+<div class="filters" aria-label="Подборки" id="filters"></div>
+<div id="list" aria-label="Треки"></div>
+</div></section>
+<footer class="row"><span>VOREN studio　/　Музыка создана с помощью OpenAI Sound</span></footer>
+<audio id="fm" playsinline preload="none"></audio>
+</main>
+<script>
+'use strict';
+const catalog=[["Заправка на рассвете",146,0,"qNENIREzDzREZzHJDMrtwuqsnyEqttoqqzHtJQPxSGZERHIFIZCQAxBzougloqhdqyCwpjeAjHTCFIwzAGYHrIsxqniBCzCGDCBQNXtEKteijssxzNzEwINWFBJe"],["Пять полос",133,1,"kQPLNAOAPTJMyGFLJLYKFNXYHXJZFJKHZCHNMXARPHQLSPHJQNRPDNQGGLGxHwQzwQHCxEIHCuKQERKAXEZUOLGBFAQIwLBTzwRGHDCNILtOxNFwJQPDzDELCJz9"],["Письма из Осаки",155,3,"HoTZyQIVNNNIHANNPNJUzMNNRFPzIJmewLzPNDLtXMZZOKGUwukkgrprqirtqfiyqKxquqEozuxKwArHqtEDCxBFBBAzzzAADryAEqrPnIrCGwFwIBESxYJMvDFm"],["Понты у пирса",139,0,"JOGIUCtpsVZZZOUFILKYKOQONGMwQOJRNRxEzGSLTJJACKFNAGCJPBOHAiuhpieonQoAjEAlyrIsJxvKwBwvsuylKhyDACtFiLxpGyE9HfuBesAHjswkKrsBwAe2"],["На ручнике",126,0,"DFGFEECEEIJOJOIIOIUDPJQNBPMOIJOJOHJLNODOIPNBQGMVZZUVYYWZRTVXTRYTRSOXMHWkUHIKrMLxDOIBHHIKEEAFuxJCHzDyEDyFjjwixvsAlwhykiAlwer6"],["Розовый асфальт",156,1,"OHSqZPNxyRKKrZQKsDONFqZQLosAULzICRHBBWLBKyDrCETFEEGFGDinkrBwznqgDkzvAvrnfdcohmihhbiamhfcdghxnoikgggklgnhd7keflgkbmdnegkglg36"],["Левый ряд",141,0,"rDecrncdoEIfeBocesJxghzfccwZyfnwjdeAQmesvhdiCZigCsgdsMLhhwlbcoFudgueadwQqelsd9ewZuiqn8afzVhfsj69kHSfdvf89kDDglwcabtKmhmp59d2"],["Пассажирское место",150,3,"CLZNMKLVSNDYXGNHZPZFNTJNEUSQJAYXFIJTNPFMRNUDVSTHFXIFuExtwwDxEwwwuuuDAxBCEDyuwyptBxssoqyruzBuvtqrtorxrjmpfnponqlGuumnqhnqmqqe"],["Соль на дисках",127,0,"222337eilMLYrZPCUMZIAzDRyBPRZpHoQIxMJUJyAxJBuOOSpKoIJrCFUHyypJvqHGIkpqynvptvrrqrorzpynflhqjekowjnsprpjueyloxltjvmns4fefHDCDa"],["Огни зеркал",163,1,"l8l9nb56ldjdkegkDBBMMJDMMRMWSZZUPLvFCKHSBYMROYXMHTIJIGNETJOBOwLIJFFKEIGPJHMKEFMOPFuQDQJZEIDGMDHGOFIEKIFIGMDIECzxvDCFzDDEGHIk"],["Под развязкой",145,1,"NKUNOUJWOWMUOPUJTFVNSONVJVLVNQONVIRFUOORMVJSNSOMRLUHMIQZRQOZXRRPZRRSUMHLTXKRSKOLLQVRQEISKPPVUGTMSJOTUWKRTTJLRRXCSQSOOTUVFJRo"],["Остывает капот",153,3,"MssuAAoGBSBlUKIPIXZZNYFxOGTIKYGRpqQoGxPAryuxsfwtzwjtoulpsrzupkeqgqnrFrskcxvievTZRFxMIGEMQULxFHzfgjgprTngloijpsuTjptstsqnFIsn"],["Чёрное купе",134,2,"HSBTJGPHKMKOMDUDLSuOPDRFKi9gddecddgicdef8dcfebmgnrzLYHRXzWQLZJQMQQSLVFOWFWTH24799joc79beb9a8acfba9dghJSVUOYFTZEZQJOKOVOQOPTi"],["Без фальстарта",146,2,"k968765oJGTYBAvzJKBxCwJuwquEFyvzEDd866644555gGJpEnwKwyBCxAtEyvyBxwxxBtCvwuEvuvsxArc77887ccbcccdafeccbgYWzZQFZEPZwUUyXODXFNXk"],["Дым на перевале",128,2,"66c9CFVMRIPPLVITNYNSGQNGUCXLUKSPNOJXIYkxKOQJTGVMUOSJWQLYGQPXPNRQZQZVUMZRYPXKvEwvxAxuArDtxvvuvBwyvCwwwDxuCyxxAyyyCxyzuBwzton9"],["Вне сетки",139,2,"222222334455JXZZZXTSPNNIFIGFFBDCADCzByAAzAyxAzyzwxxxxzwxxwyxxwyg25344355434c9ah2eb5dd9a9d7hhjliefjfkj9ceagg9cffgieedieie2d42"],["Кромка",147,2,"22222223puvxyIpSIZZZYYUYRSHOLRLNPNHCKHSKPKKlFsvCNTHDwGzDBDFEMNPONPNNKliabbbcajtlmoqspqFIKGrmhBsJEGDyMDKCJwRxJFPEutotzuumkenb"],["Опоздать на минуту",148,3,"jKCJJDBmVyHxIFdzILuJyAoICLXFKbEHGGLKuyzBHGyEoVxtwIHnCJDLVYZoKSMZHSlOTFOJZHFJLWFOCPEDLFUJFyLMDNAUqDIFPEJmLMDEAOxByINBHvIAyE72"],["Янтарный сигнал",132,0,"GwGxDIEyZEBNhEJuuQzPwlKCAuTwQuGMxmwjdgrlgdlhcillegelmYuPDJHy2vAxOpKDEhe8fenmrBqFfklGizJeXBOGNZZAIMMoAMkptGKDuBxCxuqyBwswvJFm"],["Город за спиной",164,3,"OHGBMIUoGYFIFMrzZLMNCpBHwZKwMBFEIzNVMRFCGGBOHBCEzuCKyUZGvrxytzAxqxywxwxnvxipppiwytwvwovvzzAuiqgGrwyiCpwlyFiEwyttAsyBCAFDBxv7"],["Утренний паром",158,3,"Ec9aww99LzOBUZSWYUIEFZSRTLATKKGLXHUURTTZWPQLtrDqBMKQARLDqeigpnnstvABvFEHsszzIvqkhFvkqBsmgzAqcjvnigEwkpuvpevDxpkl854pseaedab7"],["Два квартала",149,0,"BJRTQIYBSJPNRJJPHoJZBRPPOQKMORSCZCHTUxMBIxOGEGFDGBzZMC8vfwepkvJrDuFCEADvGyzGrDmFCGBJxzHxGxFwIzGBIBzKzFpFWLyJyAzDmOJrRjJxHbg3"],["Стёкла вниз",142,0,"FXRGKXYKKLWDNKZVLLVZAKOZOQLYWGKTWGJBABGMzRMSyIKBMEEJwtOCLwGyMDxJGEtHzKxBEGwBFKCvIwGwBGBBxLlrmIkDzyNDIDMCFLJEKQIFINqxyIIBuGFg"],["Горизонт в дымке",160,3,"jzEsysEupyCDsztqEtyAIxzyxLyBAIzsCCKzAzuKxDxKqAvzJwytzukRzMrrNuHuOoFuqKxLuQoyMpPvPvxLsLtNrIwuPwQwQnzLpSARESZZGuYRHGpNsZOHMqIh"],["Без сдачи",132,0,"EJYHWIUHJRDTBUGRDXIQZNZRYPWVJYLZNTMXVJTJWLQKPPHPJUJOKKj2222222222222226sKEJGLLDIHSEIFHIzCBIACDFIzDBHBCGEJyCwp222222222222232"],["Наклейки на память",159,1,"plroumxoomxrqCnvlHUEoLZEDoVGxCRZEDFVJwwZHIuERvvJECRHvCyDtCwDGytABJIAEszuwuqnxwqttBwxsDysrwwtwyuwrtwrojgrtoriuolmitputqotmh2f"],["Второй комплект",140,0,"5272736sNHITYPIB8KKQJXLKPWMTUVTILeqHLJRQNEaBEEVZQGx2KNFLkFzSvKGQPJPVOEJOyORyJCyOINzOEAGEFNBxHLB2HIGDKZZYQFJPQLPKNMIBOIHLJDwc"],["Остывший кофе",163,3,"IEFQMJFOWHGGZFPTHPIMQGLMYFOZJLIMPSJHZIQSCOHORKLHUDEOOKDNoPHx3222222223ys98btu77u8w2awrb2bAln2yFDbylBhjdAnhOid67C8FbEfLl3X9d7"],["Через старый мост",147,1,"fyyABzC5PhBBBCGIqRcRAEFMZGYaOrWFDEEWpZgFGWKGMAPhUwEHJRAD9AjBESHzCvZiHwSBzCzTbKiOyvzbxpFaQuxyxMtzaXkwyCBstkO9tsHvttqK7CjHutu2"],["Бумажная луна",156,1,"72634446a85859d7eIQOTLOXvPTRKJMMNgLYLDDHCkHGRNMLPDybcbJKHKUGGHGZKGnZLGKHYJCiZFEGEXdfigghjgjffmggnkgmmiilqhgf5lfgekfdghcbekg6"],["Ближе к красной",128,2,"uqmyrmxqhzrdBrcBsdzrcBunBtlyuhuvjxqlwoownnuqqxnnf553774e65fSZX54222Z93222Wb3222Tj4222Rr3222HB4445ZM8665JY9866vKu9798i7866zz5"],["Линия Нао",154,0,"wKGUIKDZGEIQGKyZFEKOIFNRJGOFFIJRMFQNHHRTLJRHHGLr2qvAvAtj2yExxFLCECQIMFZILMSHKGYFGBOEGCUDIJKFCjDCBNIHDMPIGNJIEKPGDPHHFNOFFPEo"],["Ночной курьер",130,2,"3onnjDn2zp2zA6oMlzppnwD6KLJyMizGrKLrwzKZDF6KCxLMjyLLWEyozMTTM7DMTNNjzyMZRZBGNpKQDIHuDPzUrJAzTBLDyCPBLJwANAMvIFITEWIzsKPPGMTf"],["Выключить фары",135,2,"676222xq2ZC2bD2fUckZs2XJ29z54Nk2ZE2WM29Gc2Fr22636426365874lzdjvi7tsgsyc3Hgjuo9tvcvBe3yj73pafmc4ijfkrauvdcEhrBn8rr94nd44i6cmd"],["Дым от Соты",143,0,"2aFFGMLINKMHIIPNLHHIJJKNRPMHKLNLMIHGECHLQUSVRZWXWSVZQKVGRFEONGOExvxUNZMLMRJNMPKKKzCAABAEGGFKGFHHHGGIGACLqGxwFmFoFoCvEmEnGya8"],["Ливень на плато",161,1,"7CFuLmPdEyBFuMlPdJDCGvMlRjJDCIuNlRjIGyFwLjKjHHtKpOlXhsWBUlZYZHFYBUnRrOEEGfHvNvIvrZGQvKxJtCPGavFBDGCyDGOHEIzGKDFrblelkdmkmdHg"],["Параллельные",149,1,"HDuDIEBqHEBATpYzDIGCJUOTPIwwoTtZBLBlutvoEpQMvnRpZsDfeBCEuLwztIyFvUABzLCsBwQNAOGqvNSHPTSRHSDMKJDMIQIVGFKSUyBJExxBNOFEGwNKAZH5"],["Последний автовоз",132,2,"rVNQNZXTLNROUGWMAWXCLQCDNNSWMPQYKZOHZQNNXMRRLNKLGQNBOKzLGIKPJJOsaszrAEsAyCqFCkJzqKzwEGsCGuACDuICmMxvGGvEJsqgGCFJBHIFFLJKCsqa"],["До рассвета",168,1,"QYUORQSOWWTPTOSFVORMUFUNZSVPVKTLZNSLUGUOZSVOQyQf422222242322222vlronhpvnknokijwPHJMMBUNNMGKENMLv2262725fc9ddeb99bcac9aaaaca6"],["Один ключ на двоих",169,3,"uDmeUMznZZZYKQJUxNUQJFLKBJMICIGJyIPMKDHHIyzIvrAJyuFMTErooalmmckoCurpsmrnvnosrrotpktIrwitjqoHrgagba8lgfhjjifehhgdehhdififhcd9"]],moods=['Порт','Ночной город','Погоня','Рассвет'],chars='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const $=k=>document.getElementById(k),a=$('fm'),orderAll=catalog.map((_,i)=>i);
+const two=n=>String(n).padStart(2,'0'),clock=val=>Math.floor(val/60)+':'+two(Math.floor(val%60)),path=i=>'StreamingAssets/NightFM/'+two(i+1)+'.mp3';
+const shape=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+const star=shape('M12 20.5 4 13C-2 7 5 0 11 5.5L12 6.5 13 5.5C19 0 26 7 20 13Z');
+const startIcon=shape('M6 3.8 21 12 6 20.2Z'),pauseIcon=shape('M5 4h5v16H5zm9 0h5v16h-5z');
+let state={};try{state=JSON.parse(localStorage.getItem('Voren.NightFM.page1')||'{}')||{}}catch{}
+let favorites=new Set((Array.isArray(state.f)?state.f:[]).filter(i=>orderAll.includes(i))),mix=!!state.m,loop=!!state.l,group=-1;
+let tail=false,repeatOnSeek=false;
+let selected=orderAll.includes(state.i)?state.i:0,seq=[],current=-1,waiting=0,master=0,seekTo=Math.max(0,Math.min(+state.t||0,catalog[selected][1]-.5));
+const params=new URL(location.href).searchParams,requested=Number(params.get('track'))-1;
+if(params.get('set')==='new'){group=5;selected=20;seekTo=0}
+if(orderAll.includes(requested)){selected=requested;seekTo=0;if(group===5&&selected<20)group=-1}
+function persist(){try{localStorage.setItem('Voren.NightFM.page1',JSON.stringify({i:selected,f:[...favorites],t:elapsed(),m:mix,l:loop}))}catch{}}
+function duration(){return current===selected&&Number.isFinite(a.duration)&&a.duration>0?a.duration:catalog[selected][1]}
+function elapsed(){return seekTo>0?seekTo:current===selected?a.currentTime:0}
+function on(button,v){button.setAttribute('aria-pressed',String(!!v))}
+function save(i){favorites.has(i)?favorites.delete(i):favorites.add(i);persist();if(group===4){setPlaylist();return}paintState()}
+function shuffle(pool){
+ const out=pool.slice();if(!mix)return out;
+ for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}
+ if(out.includes(selected)){out.splice(out.indexOf(selected),1);out.unshift(selected)}
+ return out;
+}
+function filter(){return group<0?orderAll:orderAll.filter(i=>group===5?i>=20:group===4?favorites.has(i):catalog[i][2]===group)}
+function setPlaylist(){
+ let rows=filter(),total=rows.reduce((sum,i)=>sum+catalog[i][1],0);
+ seq=shuffle(rows);$('tally').textContent=rows.length+' '+(rows.length%10===1&&rows.length!==11?'трек':rows.length%10>=2&&rows.length%10<=4&&(rows.length<12||rows.length>14)?'трека':'треков')+'   ·   '+(total>=3600?Math.floor(total/3600)+' ч ':'')+Math.floor(total/60%60)+' мин';
+ document.querySelectorAll('#filters button').forEach(b=>on(b,+b.dataset.group===group));
+ let html='';
+ for(let i of rows){
+   const t=catalog[i];
+   html+='<div class="item" id="r'+i+'"><button data-id="'+i+'"><span class="count">'+two(i+1)+'</span><span><strong>'+t[0]+'</strong><small>'+moods[t[2]]+'</small></span><span class="timeCode">'+clock(t[1])+'</span></button><button class="fav icon" aria-label="В избранное, '+t[0]+'" data-star="'+i+'">'+star+'</button></div>';
+ }
+ $('list').innerHTML=html||'<p id="empty">Нажми на сердце рядом с треком, чтобы сохранить его здесь.</p>';
+ $('list').scrollTop=0;paintState()
+}
+function paintState(){
+ const again=loop||seq.length===1&&seq[0]===selected;
+ if(a.loop!==again)a.loop=again;
+ let q=catalog[selected];
+ $('title').textContent=q[0];$('genre').textContent=moods[q[2]];$('number').textContent=two(selected+1)+' / '+catalog.length;
+ const live=!a.paused&&!a.ended;
+ document.body.classList.toggle('playing',live);
+ $('play').innerHTML=live?pauseIcon:startIcon;$('play').setAttribute('aria-label',live?'Пауза':'Слушать');
+ document.querySelector('.side').style.setProperty('--art',q[2]===1||q[2]===2?'url(japan.jpg)':'url(quay.jpg)');
+ on($('save'),favorites.has(selected));on($('mix'),mix);on($('loop'),loop);
+ document.querySelectorAll('#list [data-star]').forEach(b=>{on(b,favorites.has(+b.dataset.star))});
+ document.querySelectorAll('#list [data-id]').forEach(b=>{
+   const id=+b.dataset.id,yes=selected===id;
+   b.parentElement.classList.toggle('current',yes);
+   b.setAttribute('aria-current',yes?'true':'false');
+   b.querySelector('.count').textContent=yes&&live?'Ⅱ':two(id+1)
+ });
+ progress()
+}
+const can=$('sound'),pen=can.getContext('2d');
+function progress(){
+ const length=duration(),s=elapsed(),f=Math.min(1,s/length);
+ $('now').textContent=clock(s);$('end').textContent=clock(length);
+ $('pos').value=Math.round(f*1000);$('pos').setAttribute('aria-valuetext',clock(s)+' из '+clock(length));
+ if(!pen)return;
+ const ratio=Math.min(devicePixelRatio||1,3),w=Math.round(can.clientWidth*ratio),h=Math.round(can.clientHeight*ratio);
+ if(can.width!==w||can.height!==h){can.width=w;can.height=h}
+ pen.clearRect(0,0,w,h);
+ let signal=catalog[selected][3],bars=w<370*ratio?62:124;
+ for(let i=0;i<bars;i++){
+  let j=i*124/bars,k=chars.indexOf(signal[j]);
+  if(bars===62)k=(k+chars.indexOf(signal[j+1]))/2;
+  const amp=Math.max(2,Math.round(h*(.082+.918*Math.pow(k/61,1.65))));
+  pen.fillStyle=i/bars<f?'#ff653f':'#718298';
+  pen.fillRect(Math.floor(i*w/bars),Math.floor((h-amp)*.5),Math.max(1,Math.floor(w/bars*.69)),amp)
+ }
+ pen.fillStyle='#ffdfc6';pen.fillRect(Math.max(0,Math.min(w-2,f*w)),0,Math.max(2,1.4*ratio),h)
+}
+function seek(){
+ if(current===selected&&seekTo>0&&a.readyState>0)try{a.currentTime=seekTo;seekTo=0}catch{}
+}
+function start(i,scroll=true){
+ if(!orderAll.includes(i))return;
+ let token=++master;tail=false;repeatOnSeek=false;
+ if(i!==selected){selected=i;seekTo=0}
+ if(current!==i||a.error){current=i;a.src=path(i)}else if(a.ended){a.currentTime=0;seekTo=0}
+ seek();$('note').textContent='';
+ let promise=a.play();
+ if(promise)promise.catch(e=>{if(token===master&&e.name!=='AbortError')$('note').textContent=e.name==='NotAllowedError'?'Нажми «Слушать»':'Не загрузился. Повторить ▶'});
+ paintState();persist();
+ const row=$('r'+i);if(scroll&&row){const view=$('list'),b=row.getBoundingClientRect(),v=view.getBoundingClientRect();
+ if(b.top<v.top||b.bottom>v.bottom)view.scrollTop+=b.top-v.top-.35*v.height}
+ if('mediaSession' in navigator&&window.MediaMetadata)try{navigator.mediaSession.metadata=new MediaMetadata({title:catalog[i][0],artist:'VOREN',album:'Night Drift  /  Night FM',artwork:[{src:'touch.png',type:'image/png'}]})}catch{}
+}
+function move(direction){
+ if(!seq.length){group=-1;setPlaylist()}
+ const at=seq.indexOf(selected);
+ start(at<0?seq[direction>0?0:seq.length-1]:seq[(at+direction+seq.length)%seq.length])
+}
+function halt(){tail=false;repeatOnSeek=false;a.pause()}
+function toggle(){if(!a.paused){halt();return}if(seq.length&&!seq.includes(selected))start(seq[0]);else start(selected)}
+$('list').onclick=e=>{
+ let btn=e.target.closest('button');if(!btn)return;
+ if(btn.hasAttribute('data-star'))save(+btn.dataset.star);
+ else{let i=+btn.dataset.id;i===selected?toggle():start(i,false)}
+};
+$('play').onclick=toggle;$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('save').innerHTML=star;$('save').onclick=()=>save(selected);
+$('mix').onclick=()=>{mix=!mix;seq=shuffle(filter());persist();paintState()};
+$('loop').onclick=()=>{loop=!loop;persist();paintState()};
+$('pos').oninput=e=>{const t=Math.min(duration()-.05,duration()*e.target.value/1000);seekTo=t;if(t===0&&current===selected)a.currentTime=0;seek();progress()};
+$('pos').onchange=persist;
+a.onended=()=>{if(loop||seq.length===1&&seq[0]===selected){a.currentTime=0;seekTo=0;start(selected)}else move(1)};
+a.onloadedmetadata=()=>{seek();progress()};
+a.ontimeupdate=()=>{if(!a.paused)tail=a.currentTime>=duration()-.78;progress();if(performance.now()-waiting>2800){persist();waiting=performance.now()}};
+// Some WebKit media backends pause at the wrap before seeked, even with native looping.
+a.onpause=()=>{repeatOnSeek=a.loop&&a.currentTime<.025&&tail&&!a.ended;paintState();persist()};
+a.onseeked=()=>{if(repeatOnSeek&&a.currentTime<.025&&a.loop&&a.paused){repeatOnSeek=false;start(selected)}else repeatOnSeek=false};a.onplaying=()=>{$('note').textContent='';paintState()};
+a.onwaiting=()=>{$('note').textContent='Загрузка…'};a.onerror=()=>{$('note').textContent='Повторить ▶';paintState()};
+document.addEventListener('keydown',e=>{if(e.target.matches('button,input,a')||e.metaKey||e.altKey||e.ctrlKey||e.repeat)return;if(e.code==='Space'){e.preventDefault();toggle()}else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1)});
+window.addEventListener('resize',progress);
+window.addEventListener('pagehide',()=>{persist();halt()});
+if('mediaSession' in navigator)for(let [act,fn] of Object.entries({nexttrack:()=>move(1),previoustrack:()=>move(-1),play:()=>start(selected),pause:halt}))try{navigator.mediaSession.setActionHandler(act,fn)}catch{}
+for(const i of [-1,5,0,1,2,3,4]){
+ let b=document.createElement('button');b.dataset.group=i;
+ if(i===4){b.innerHTML=star;b.setAttribute('aria-label','Избранное')}else b.textContent=i===-1?'Все':i===5?'Новинки':moods[i];
+ b.onclick=()=>{group=i;if(a.paused&&group===5&&selected<20){selected=20;seekTo=0}setPlaylist();b.scrollIntoView({block:'nearest',inline:'nearest'})};
+ $('filters').appendChild(b)
+}
+setPlaylist();if(selected>0)requestAnimationFrame(()=>{const l=$('list'),el=$('r'+selected);if(el)l.scrollTop=el.getBoundingClientRect().top-l.getBoundingClientRect().top});if('ResizeObserver' in window)new ResizeObserver(progress).observe(can)
+</script></body>
+</html>
+
