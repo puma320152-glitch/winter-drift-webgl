@@ -129,7 +129,7 @@ function update(){
  photos.set('cam',photos.get('view'));
  photos.delete('view');
  if(point!==350)photos.set('at',String(Math.round(point*100)));
- $('collection').href='garage.html?'+photos+'&v=nd530';
+ $('collection').href='garage.html?'+photos+'&v=nd531';
  $('mycar').href='./?'+q+'&garage=1';$('lesson').href='./?'+q+'&lesson=1';
  $('go').href='./?'+q;$('preview').href='./?'+q+'&preview=1';
  remember();
