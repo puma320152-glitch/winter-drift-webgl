@@ -165,9 +165,9 @@
   }
   canvas.addEventListener('webglcontextlost',()=>fail('Браузер остановил графику. Закрой другие вкладки и перезапусти игру.'));
   const cfg={
-    dataUrl:"Build/b29e3ac305935f4614e845dec33c2cef.data.unityweb",
+    dataUrl:"Build/871d93f4d07595695aba9b70da7983ac.data.unityweb",
     frameworkUrl:"Build/aab9170bf3e029ed98978388fd848eca.framework.js.unityweb",
-    codeUrl:"Build/4f2f5e6883cec6b4ba2fc70889154766.wasm.unityweb",
+    codeUrl:"Build/028e5930b63b733cf271214c9345330d.wasm.unityweb",
     streamingAssetsUrl:"StreamingAssets",
     autoSyncPersistentDataPath:true,
     // The build names contain their content hashes. Keep the player, code and
@@ -185,7 +185,7 @@
     hint.textContent=x<.82?'Загружаем игру':'Прогреваем двигатель';
     $('vertical').textContent=hint.textContent+'  ·  '+pct+'%';
   }
-  const script=document.createElement('script');script.src="Build/396ff088644b31879baff8f7e627d6d9.loader.js?v=nd541";
+  const script=document.createElement('script');script.src="Build/b8f878335bffdd55ceca3066d4c9f83f.loader.js?v=nd541";
   script.onerror=()=>{restoreAlert();fail('Загрузка прервалась. Проверь интернет.')};
   const NativeAudio=window.AudioContext||window.webkitAudioContext, webAudio=!!NativeAudio;
   // WebKit ports on Windows without Web Audio can stop presenting after a
